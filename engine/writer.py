@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from . import plain
 from .gemini import ask
 
 PROMPT = """You write the daily video for the YouTube channel "{channel}": power, self-mastery and attraction for men -
@@ -29,6 +30,8 @@ STRUCTURE
 5. End with one clear challenge for this week, a memorable closing line, then one gentle line inviting them to
    subscribe for tomorrow's lesson.
 
+{plain_rule}
+
 RULES (the channel's values - never break them)
 - Power over YOURSELF first: discipline, composure, standards, confidence. Attraction is about becoming magnetic -
   confidence, presence, humour, respect, self-respect, leadership - NEVER manipulating, tricking, pressuring,
@@ -44,6 +47,7 @@ RULES (the channel's values - never break them)
   no promise of guaranteed results.
 - Quotes: only short quotes you are CERTAIN of, from public-domain thinkers (Machiavelli, Marcus Aurelius, Seneca,
   Epictetus, Sun Tzu, Lao Tzu, Aristotle...), and name the source ("Seneca wrote..."). At most 4 quotes.
+  Say each quote in plain modern English, then explain in one simple sentence what it means for the listener.
   Modern authors (e.g. Robert Greene): mention ideas in your own words only, never quote them.
 - History: only facts you are sure of; if unsure, keep it general ("a Roman general once...").
 - Original writing only. Never reuse another creator's title, phrasing or structure.
@@ -161,7 +165,7 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
     wpm = 145
     ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
-    prompt = PROMPT.format(channel=cfg["channel"]["name"], topic=topic["topic"],
+    prompt = PROMPT.format(plain_rule=plain.RULE, channel=cfg["channel"]["name"], topic=topic["topic"],
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
                            scenes_lo=int(minutes * 6), scenes_hi=int(minutes * 7.5))
@@ -186,3 +190,18 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     best["plan"] = {"minutes": minutes}
     best["words"] = words(best)
     return best
+
+
+def make_plain(script: dict, cfg: dict, model: str) -> None:
+    """OWNER RULE (all channels): easy to understand - same quality, simpler words (see engine/plain.py).
+    Rewrites only the lines that read too hard, before the voice is recorded. Never raises."""
+    ch = cfg["channel"]["name"]
+    scenes = [s for sec in script.get("sections", []) for s in sec.get("scenes", [])]
+    plain.simplify(scenes, ask, model, ch, label="main video")
+    short = script.get("short") if isinstance(script.get("short"), dict) else {}
+    if short.get("scenes"):
+        plain.simplify(short["scenes"], ask, model, ch, label="Short")
+    yt = script.get("youtube") if isinstance(script.get("youtube"), dict) else {}
+    if yt.get("description"):
+        yt["description"] = plain.simplify_text(yt["description"], ask, model, ch, label="description")
+    script["words"] = words(script)
