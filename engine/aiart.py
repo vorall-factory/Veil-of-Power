@@ -27,6 +27,8 @@ STYLE = ("dark cinematic oil painting, renaissance chiaroscuro, dramatic candlel
 NEGATIVE_HINT = "Avoid: text, captions, writing, signatures, deformed hands, extra fingers, nudity, gore."
 CACHE = os.environ.get("AIART_CACHE", "/tmp/aiart_cache")
 BUDGET = int(os.environ.get("AIART_BUDGET", "60"))      # pictures per run (free plan has a daily limit)
+STEPS = int(os.environ.get("AIART_STEPS", "4"))          # owner choice: 4 steps (half the cost of 8)
+# Practice runs set AIART_BUDGET=0, so they use plain backgrounds and never spend the daily allowance.
 
 _used = 0
 _failures = 0
@@ -60,7 +62,8 @@ def generate(prompt: str, seed: int = 0) -> Image.Image | None:
     _used += 1
     url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{MODEL}"
     # flux-1-schnell on Workers AI accepts only "prompt" and "steps" - any other field (e.g. "seed") is a 400
-    body = {"prompt": f"{prompt}. {STYLE}. {NEGATIVE_HINT}"[:2000], "steps": 8}
+    # 4 steps: about half the free daily allowance per picture of 8 steps, nearly the same quality on flux-1-schnell
+    body = {"prompt": f"{prompt}. {STYLE}. {NEGATIVE_HINT}"[:2000], "steps": STEPS}
     for attempt in range(3):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=90)
