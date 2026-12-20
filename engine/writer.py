@@ -35,6 +35,11 @@ RULES (the channel's values - never break them)
   deceiving, isolating, controlling or degrading women or anyone else. Respect and consent always.
   Machiavelli and "dark psychology" are taught as understanding how power and people work - including how to
   recognise manipulation so the viewer can't be played - never as a guide to harm or exploit someone.
+- Manipulation in dating and relationships (red flags, mind games, guilt-tripping, testing, playing on a man's
+  emotions) is a core topic: teach men to RECOGNISE specific behaviours, keep their standards and boundaries, stay
+  calm and walk away from someone who plays games. Talk about behaviours and "some women" / "a manipulative person",
+  never claim all or most women are manipulative, never tell men to get revenge, punish, control or degrade anyone.
+  Balance it: a healthy, respectful partner exists, and the goal is to choose well.
 - No hate, no insults toward women or any group, no violence, no illegal advice, no medical or financial advice,
   no promise of guaranteed results.
 - Quotes: only short quotes you are CERTAIN of, from public-domain thinkers (Machiavelli, Marcus Aurelius, Seneca,

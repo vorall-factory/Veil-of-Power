@@ -33,6 +33,8 @@ Pick ONE topic for today's ~{minutes}-minute video. It must:
   reading people, handling conflict, not being manipulated...),
 - teach practical principles the viewer can apply today,
 - stay within the channel's values: self-mastery, respect, consent, no manipulation or degrading of women or anyone.
+  Topics about how some women (or anyone) manipulate men in dating are welcome when they teach a man to spot
+  specific behaviours, keep his boundaries and walk away - never "all women are like this".
 
 Return JSON:
 {{"topic": "...", "angle": "the single lesson the video teaches, 1-2 sentences", "pillar": "the pillar, short name",
@@ -40,10 +42,11 @@ Return JSON:
   "inspired_by": ["video id", "..."], "why_now": "..."}}
 """
 
-PILLAR_SHORT = ["Laws of power", "Stoic mastery", "The gentleman", "Attraction & charisma", "Body language", "Reading people", "Discipline"]
+PILLAR_SHORT = ["Laws of power", "Stoic mastery", "The gentleman", "Attraction & charisma", "Body language", "Reading people", "Discipline", "Protect yourself"]
 
 
-_PILLAR_WORDS = [("Laws of power", ["power", "machiavelli", "influence", "law", "respect", "feared"]),
+_PILLAR_WORDS = [("Protect yourself", ["red flag", "manipulate men", "manipulating you", "female psychology", "test men", "simp", "mind games"]),
+                 ("Laws of power", ["power", "machiavelli", "influence", "law", "respect", "feared"]),
                  ("Stoic mastery", ["stoic", "marcus", "seneca", "epictetus", "emotion", "calm"]),
                  ("The gentleman", ["gentleman", "style", "manners", "class", "etiquette"]),
                  ("Attraction & charisma", ["attract", "charisma", "seduc", "magnetic", "women", "dating"]),

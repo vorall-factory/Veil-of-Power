@@ -27,6 +27,13 @@ channel:
     - "how to read people"
     - "influence"
     - "seneca"
+    - "how women manipulate men"
+    - "red flags in a woman"
+    - "signs she is manipulating you"
+    - "female psychology"
+    - "why women test men"
+    - "how to not be a simp"
+    - "dating red flags men ignore"
     - "silent power"
     - "sigma male"
   pillars:
@@ -37,6 +44,7 @@ channel:
     - "Body language: commanding a room, posture, eye contact, silence, the pause"
     - "Reading people: psychology, spotting manipulation and lies, understanding motives"
     - "Discipline: habits, solitude, focus, building a life other men respect"
+    - "Protect yourself: how manipulation works in dating and relationships - red flags, mind games, guilt-tripping, testing - and how a man keeps his standards, boundaries and self-respect"
 
 topics:
   min_views: 200000               # OWNER RULE: learn from videos with 200k+ views in the niche
@@ -64,6 +72,13 @@ topics:
     - "self discipline"
     - "how to be feared and respected"
     - "seneca"
+    - "how women manipulate men"
+    - "red flags in a woman"
+    - "signs she is manipulating you"
+    - "female psychology"
+    - "why women test men"
+    - "how to not be a simp"
+    - "dating red flags men ignore"
 
 schedule:   # OWNER RULE: new video EVERY DAY, 7 days a week, 5:00 AM New York - locked in engine/main.py
   timezone: "America/New_York"
