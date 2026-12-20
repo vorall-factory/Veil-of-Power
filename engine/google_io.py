@@ -1,7 +1,7 @@
 """Google Drive, YouTube and Gmail access.
 
 Secrets (set once in GitHub -> Settings -> Secrets and variables -> Actions):
-  GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  - the DFZ-EcoBoost OAuth client (DFZ-EcoBoost Google Cloud project, its own YouTube quota)
+  GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  - the DFZ-Turbo OAuth client (DFZ-Turbo Google Cloud project, its own YouTube quota)
   DRIVE_REFRESH_TOKEN  - jimmy@voralltech.com: Drive (state files) + email reports
   YT_REFRESH_TOKEN     - signed in with the Veil of Power Zone channel selected
 """

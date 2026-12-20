@@ -1,4 +1,4 @@
-"""Veil of Power Zone engine (DFZ-EcoBoost): one run = today's video found, written, illustrated, voiced and scheduled.
+"""Veil of Power Zone engine (DFZ-Turbo): one run = today's video found, written, illustrated, voiced and scheduled.
 
 python -m engine.main                        # normal run: makes the video for the next open slot
 python -m engine.main --dry-run --seconds 60 # test: render the first 60 s + the Short, no upload (files in out/)
