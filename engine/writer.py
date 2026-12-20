@@ -1,0 +1,183 @@
+"""Writes the daily video: narration split into scenes (each with a picture description), plus the Short, thumbnail and YouTube texts."""
+from __future__ import annotations
+
+import re
+
+from .gemini import ask
+
+PROMPT = """You write the daily video for the YouTube channel "{channel}": power, self-mastery and attraction for men -
+the wisdom of Machiavelli and the Stoics, and the presence of the true gentleman.
+Style: one deep, calm, aristocratic British narrator speaking to ONE man ("you") like a wise mentor. Dark cinematic
+oil-painting pictures (renaissance chiaroscuro, candlelight), and ONE caption on screen per scene (a short line from
+what he is saying, with 1-3 key words underlined in gold).
+
+TOPIC: {topic}
+THE LESSON: {angle}
+WHAT THE VIEWER WANTS: {question}
+Popular videos that prove the demand (inspiration only, never copy them): {examples}
+
+Write a ~{minutes}-minute video: {words_lo}-{words_hi} words of narration in total, split into {scenes_lo}-{scenes_hi} scenes.
+
+STRUCTURE
+1. Hook (first 3-4 scenes, under 25 seconds): a bold, mysterious opening line that creates curiosity
+   ("The most powerful man in the room is rarely the loudest."). No "welcome to the channel", no "in this video".
+2. 4-7 sections with short headings (they become YouTube chapters). Each section teaches ONE principle:
+   what it is, why it works (psychology, history, a story from Machiavelli, the Stoics, a historical figure),
+   and exactly how to apply it today (body language, words, habits, situations).
+3. Practical: give concrete actions the viewer can use tonight - posture, pauses, eye contact, standards, discipline.
+4. Once around the middle, ask a question for the comments ("Which of these do you already use?").
+5. End with one clear challenge for this week, a memorable closing line, then one gentle line inviting them to
+   subscribe for tomorrow's lesson.
+
+RULES (the channel's values - never break them)
+- Power over YOURSELF first: discipline, composure, standards, confidence. Attraction is about becoming magnetic -
+  confidence, presence, humour, respect, self-respect, leadership - NEVER manipulating, tricking, pressuring,
+  deceiving, isolating, controlling or degrading women or anyone else. Respect and consent always.
+  Machiavelli and "dark psychology" are taught as understanding how power and people work - including how to
+  recognise manipulation so the viewer can't be played - never as a guide to harm or exploit someone.
+- No hate, no insults toward women or any group, no violence, no illegal advice, no medical or financial advice,
+  no promise of guaranteed results.
+- Quotes: only short quotes you are CERTAIN of, from public-domain thinkers (Machiavelli, Marcus Aurelius, Seneca,
+  Epictetus, Sun Tzu, Lao Tzu, Aristotle...), and name the source ("Seneca wrote..."). At most 4 quotes.
+  Modern authors (e.g. Robert Greene): mention ideas in your own words only, never quote them.
+- History: only facts you are sure of; if unsure, keep it general ("a Roman general once...").
+- Original writing only. Never reuse another creator's title, phrasing or structure.
+- Never say or imply the video was made with AI.
+- Short sentences, measured rhythm, British English spelling.
+- Each scene: 1-3 sentences of narration (8-40 words).
+- caption: a short line the viewer READS (3-12 words), usually the key sentence of that scene, word for word or tightened.
+- underline: 1-3 consecutive words copied exactly from the caption (the key words), or "" for none.
+- image: an English description of ONE striking cinematic picture for this scene (15-40 words): subject, setting,
+  light, mood, camera angle. Think: Roman marble statues, renaissance noblemen, a man in a tailored dark suit in a
+  candlelit study, chess pieces on a board, a lion, a king on a throne, a lone wolf, an old library, a castle at dusk,
+  a philosopher writing by candlelight, a crowded ballroom, a man standing calm in a storm. Show what is being said.
+  NEVER ask for text, words, signs or logos in the picture. No nudity, no violence, no real living people.
+  Women may appear only in elegant, respectful, fully-clothed settings (a ballroom, a dinner, a gallery).
+- layout: "full" (picture with the caption at the bottom) for most scenes; "center" (big caption on a darkened
+  picture) for 4-7 key moments (a quote, the main principle, the closing line).
+
+ALSO WRITE
+- title: max 65 characters, curiosity + power (e.g. "How to Control a Room Without Saying a Word",
+  "7 Silent Signs of a High-Value Man", "Why Calm Men Are Feared"). No clickbait lies.
+- Never use emoji or the characters < and > anywhere (the font can't draw emoji; YouTube rejects < >).
+- thumbnail: 2-5 huge words (different from the title), the word(s) to highlight, and an image description
+  (one dramatic picture, e.g. a marble statue face half in shadow).
+- short: a stand-alone 40-55 second vertical Short with one principle from the video (95-125 words in 5-8 scenes),
+  a strong hook in the first sentence, ending with a line that makes people want the full video. Same scene fields
+  (layout ignored). Its title: max 70 characters.
+- youtube.description: 3 short paragraphs. Line 1 = a hook that repeats the main search phrase naturally (it shows in
+  search). Then what the viewer will learn, then a question to answer in the comments. No links.
+- youtube.hashtags: 3-5 hashtags (e.g. #stoicism #selfimprovement #confidence #bodylanguage), strictly about this video.
+- youtube.tags: 15-25 search phrases people type for this exact topic (e.g. "how to command respect", "stoic mindset").
+
+Return JSON:
+{{"title": "...", "sections": [{{"heading": "...", "scenes": [{{"narration": "...", "caption": "...", "underline": "...",
+   "image": "...", "layout": "full"}}]}}],
+  "thumbnail": {{"text": "...", "underline": "...", "image": "..."}},
+  "short": {{"title": "...", "scenes": [{{"narration": "...", "caption": "...", "underline": "...", "image": "..."}}]}},
+  "youtube": {{"description": "...", "hashtags": ["#..."], "tags": ["..."]}}}}
+"""
+
+
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
+
+
+def txt(v, limit: int | None = None) -> str:
+    """Plain, safe text: no emoji (the font can't draw them), no < > (YouTube rejects them), no stray spaces."""
+    t = _EMOJI.sub("", str(v or ""))
+    t = re.sub(r"</?[A-Za-z][^<>]*>", "", t)              # stray HTML tags: drop them
+    t = re.sub(r"\s*>\s*", " over ", t)                  # "Freedom > Money" -> "Freedom over Money"
+    t = re.sub(r"\s*<\s*", " under ", t)
+    t = re.sub(r"[\x00-\x08\x0b-\x1f]", "", t)
+    t = re.sub(r"[ \t]+", " ", t).strip()
+    return t[:limit].strip() if limit else t
+
+
+def hashtag(h) -> str:
+    """'#future of work' -> '#futureofwork' (YouTube hashtags can't hold spaces or symbols)."""
+    core = re.sub(r"[^0-9A-Za-z]", "", str(h or ""))
+    return "#" + core if core and not core.isdigit() else ""
+
+
+def _clean_scene(s: dict, vertical: bool = False) -> dict:
+    layout = str(s.get("layout") or "full").lower()
+    if layout not in ("full", "center"):
+        layout = "full"
+    cap = txt(re.sub(r"\s+", " ", str(s.get("caption") or "")))
+    narr = txt(re.sub(r"\s+", " ", str(s.get("narration") or "")))
+    if not cap:
+        cap = " ".join(narr.split()[:9])
+    if len(cap.split()) > 14:
+        cap = " ".join(cap.split()[:14])
+    ul = txt(s.get("underline"))
+    if ul and ul.lower() not in cap.lower():
+        ul = ""
+    img = txt(s.get("image"), 400) or f"a man in a dark tailored suit in a candlelit renaissance room, {cap}"
+    return {"narration": narr, "caption": cap, "underline": ul, "image": img,
+            "layout": "vertical" if vertical else layout}
+
+
+def normalise(script: dict) -> dict:
+    secs = []
+    for sec in script.get("sections") or []:
+        if not isinstance(sec, dict):
+            continue
+        scenes = [_clean_scene(s) for s in (sec.get("scenes") or [])
+                  if isinstance(s, dict) and str(s.get("narration") or "").strip()]
+        if scenes:
+            secs.append({"heading": txt(sec.get("heading"), 60) or "Part", "scenes": scenes})
+    script["sections"] = secs
+    sh = script.get("short") if isinstance(script.get("short"), dict) else {}
+    sscenes = [_clean_scene(s, vertical=True) for s in (sh.get("scenes") or [])
+               if isinstance(s, dict) and str(s.get("narration") or "").strip()]
+    script["short"] = {"title": txt(sh.get("title") or script.get("title", ""), 88), "scenes": sscenes}
+    th = script.get("thumbnail") if isinstance(script.get("thumbnail"), dict) else {}
+    script["thumbnail"] = {"text": txt(th.get("text") or script.get("title", ""), 40),
+                           "underline": txt(th.get("underline")),
+                           "image": txt(th.get("image"), 400) or "a marble statue of a roman emperor, face half in shadow"}
+    yt = script.get("youtube") if isinstance(script.get("youtube"), dict) else {}
+    script["youtube"] = {"description": txt(yt.get("description"), 3500),
+                         "hashtags": [h for h in (hashtag(x) for x in (yt.get("hashtags") or [])) if h][:5],
+                         "tags": [t for t in (txt(x, 60).replace(",", " ") for x in (yt.get("tags") or [])) if t][:40]}
+    script["title"] = txt(script.get("title"), 100) or "The Silent Power of a Calm Man"
+    return script
+
+
+def scenes_count(script: dict) -> int:
+    return sum(len(sec["scenes"]) for sec in script["sections"])
+
+
+def words(script: dict) -> int:
+    return sum(len(s["narration"].split()) for sec in script["sections"] for s in sec["scenes"])
+
+
+def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
+    plan = plan or {}
+    minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
+    wpm = 145
+    ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
+    prompt = PROMPT.format(channel=cfg["channel"]["name"], topic=topic["topic"],
+                           angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
+                           minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
+                           scenes_lo=int(minutes * 6), scenes_hi=int(minutes * 7.5))
+    best = None
+    for attempt in range(3):
+        out = ask(prompt, model, temperature=0.9)
+        if not isinstance(out, dict) or not out.get("sections"):
+            continue
+        sc = normalise(out)
+        n = words(sc)
+        print(f"[writer] draft {attempt + 1}: \"{sc['title']}\" - {n} words, "
+              f"{sum(len(s['scenes']) for s in sc['sections'])} scenes, short {len(sc['short']['scenes'])} scenes")
+        if scenes_count(sc) < 40:                      # too thin to be a real 10-15 minute video
+            continue
+        if best is None or abs(n - minutes * wpm) < abs(words(best) - minutes * wpm):
+            best = sc
+        if minutes * wpm * 0.88 <= n <= minutes * wpm * 1.3 and len(sc["short"]["scenes"]) >= 3:
+            break
+    if not best:
+        raise RuntimeError("Gemini did not write a usable script (3 tries)")
+    best["topic"] = topic
+    best["plan"] = {"minutes": minutes}
+    best["words"] = words(best)
+    return best
