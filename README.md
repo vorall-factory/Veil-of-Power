@@ -1,8 +1,8 @@
-# Veil of Power Zone engine (DFZ-Turbo)
+# Veil of Power Zone engine (DFZ-EcoBoost)
 
 A YouTube channel that runs itself: power, self-mastery and attraction for men - Machiavelli, the Stoics and the
 modern gentleman. One 10-15 minute video every morning at **5 AM New York**, 7 days a week, a **Short** 2 hours
-later, and comment replies **Mon, Wed and Fri (max 15 per run)**. Runs on GitHub Actions; uses the **DFZ-Turbo**
+later, and comment replies **Mon, Wed and Fri (max 15 per run)**. Runs on GitHub Actions; uses the **DFZ-EcoBoost**
 Google Cloud project for YouTube and **Cloudflare Workers AI** (free daily allowance) for the pictures.
 
 ## What one daily run does
@@ -21,7 +21,7 @@ Google Cloud project for YouTube and **Cloudflare Workers AI** (free daily allow
 ## Secrets (repo → Settings → Secrets and variables → Actions)
 | Secret | What |
 |---|---|
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | DFZ-Turbo login client (same as Devotions Zone) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | DFZ-EcoBoost login client (own project = own YouTube daily limit) |
 | `DRIVE_REFRESH_TOKEN` | OAuth Playground token, jimmy@voralltech.com (Drive + Gmail) |
 | `YT_REFRESH_TOKEN` | OAuth Playground token with the Veil of Power Zone channel selected |
 | `GEMINI_API_KEY` | the channel's Gemini key |

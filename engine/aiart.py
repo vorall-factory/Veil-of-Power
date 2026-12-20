@@ -59,7 +59,8 @@ def generate(prompt: str, seed: int = 0) -> Image.Image | None:
         return None
     _used += 1
     url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{MODEL}"
-    body = {"prompt": f"{prompt}. {STYLE}. {NEGATIVE_HINT}", "steps": 8, "seed": int(seed) % 2_000_000_000}
+    # flux-1-schnell on Workers AI accepts only "prompt" and "steps" - any other field (e.g. "seed") is a 400
+    body = {"prompt": f"{prompt}. {STYLE}. {NEGATIVE_HINT}"[:2000], "steps": 8}
     for attempt in range(3):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=90)
