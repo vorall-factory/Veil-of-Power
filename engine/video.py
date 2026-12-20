@@ -48,6 +48,9 @@ def _timeline(scenes: list[dict], cfg: dict, gaps: list[float]):
     return plan, (np.concatenate(parts) if parts else np.zeros(SR, np.float32))
 
 
+REAL_PICTURES: list = []          # the AI pictures made for this run's main video (not the plain fallbacks)
+
+
 def _pictures(scenes: list[dict], n_images: int, seed0: int) -> list:
     """One picture per group of neighbouring scenes; 'center' scenes reuse the picture before them."""
     groups = max(1, min(n_images, len(scenes)))
@@ -58,6 +61,8 @@ def _pictures(scenes: list[dict], n_images: int, seed0: int) -> list:
             first = next(j for j in range(len(scenes)) if int(j * groups / len(scenes)) == g)
             prompt = scenes[first].get("image") or s.get("image") or s["caption"]
             img = aiart.generate(prompt, seed=seed0 + g)
+            if img is not None:
+                REAL_PICTURES.append(img)              # kept so the thumbnail can use the video's best picture
             cache[g] = img if img is not None else aiart.fallback(seed0 + g)
         pics.append(cache[g])
     st = aiart.stats()
@@ -152,9 +157,32 @@ def build_short(script: dict, cfg: dict, wav: str, mp4: str) -> float:
     return _encode(cards, plan, cfg.get("fps", 24), (1080, 1920), wav, mp4, 59.0)
 
 
+def _striking(img) -> float:
+    """How eye-catching a picture is as a thumbnail: clear detail, strong light/dark contrast, some colour,
+    not too dark overall (YouTube shows thumbnails small, so murky pictures disappear)."""
+    import cv2
+    a = np.asarray(img.convert("RGB").resize((480, 270)))
+    g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)
+    detail = cv2.Laplacian(g, cv2.CV_64F).var()
+    contrast = float(g.std())
+    sat = float(cv2.cvtColor(a, cv2.COLOR_RGB2HSV)[..., 1].mean())
+    mean = float(g.mean())
+    dark_penalty = max(0.0, 55 - mean) * 2.0                 # very dark pictures read as a black box
+    return min(detail, 900) / 9 + contrast * 1.5 + sat * 0.4 - dark_penalty
+
+
 def thumbnail(script: dict, jpg: str):
+    """OWNER RULE: the thumbnail is always a real picture, never the plain background.
+    1) a picture made just for the thumbnail; 2) if Cloudflare can't make one, the most eye-catching picture
+    from the video itself; 3) only if the video has no AI pictures at all, the plain background."""
     th = script["thumbnail"]
-    img = aiart.generate(th.get("image") or th["text"], seed=4242) or aiart.fallback(4242)
+    img = aiart.generate(th.get("image") or th["text"], seed=4242)
+    if img is None and REAL_PICTURES:
+        img = max(REAL_PICTURES, key=_striking)
+        print(f"[thumbnail] using the most eye-catching picture from the video ({len(REAL_PICTURES)} to choose from)")
+    if img is None:
+        print("[thumbnail] no AI picture available - plain background")
+        img = aiart.fallback(4242)
     photo.thumbnail(img, th["text"], th["underline"], jpg)
 
 
