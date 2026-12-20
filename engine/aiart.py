@@ -71,6 +71,11 @@ def generate(prompt: str, seed: int = 0) -> Image.Image | None:
                 print("[aiart] free daily allowance used up - the rest of today's pictures use the fallback look")
                 _disabled = True
                 break
+            if r.status_code == 400:
+                # a 400 never fixes itself on retry: show Cloudflare's own reason (e.g. wrong account ID) and stop asking
+                print(f"[aiart] Cloudflare said 400: {r.text[:400]}")
+                _disabled = True
+                break
             r.raise_for_status()
             data = r.json()
             b64 = (data.get("result") or {}).get("image") if isinstance(data, dict) else None
