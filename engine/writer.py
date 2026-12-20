@@ -86,11 +86,11 @@ ALSO WRITE
 - youtube.hashtags: 3-5 hashtags (e.g. #stoicism #selfimprovement #confidence #bodylanguage), strictly about this video.
 - youtube.tags: 15-25 search phrases people type for this exact topic (e.g. "how to command respect", "stoic mindset").
 
-- voice: the narrator for THIS video, one of: {voices}. Use the main voice (am_echo) unless another clearly
+- voice: the narrator for THIS video, one of: {voices}. Use the main voice (bm_george) unless another clearly
   suits this video better.
 
 Return JSON:
-{{"title": "...", "voice": "am_echo", "sections": [{{"heading": "...", "scenes": [{{"narration": "...", "caption": "...", "underline": "...",
+{{"title": "...", "voice": "bm_george", "sections": [{{"heading": "...", "scenes": [{{"narration": "...", "caption": "...", "underline": "...",
    "image": "...", "layout": "full"}}]}}],
   "thumbnail": {{"text": "...", "underline": "...", "image": "..."}},
   "short": {{"title": "...", "scenes": [{{"narration": "...", "caption": "...", "underline": "...", "image": "..."}}]}},
@@ -176,7 +176,7 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
     wpm = 145
     ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
-    prompt = PROMPT.format(voices="; ".join(f"{k} = {v}" for k, v in (cfg.get("voices") or {cfg.get("voice", "am_echo"): "main"}).items()),
+    prompt = PROMPT.format(voices="; ".join(f"{k} = {v}" for k, v in (cfg.get("voices") or {cfg.get("voice", "bm_george"): "main"}).items()),
                            plain_rule=plain.RULE, channel=cfg["channel"]["name"], topic=topic["topic"],
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
