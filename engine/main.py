@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import google_io, topics, video, writer
+from . import aiart, google_io, topics, video, writer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -199,8 +199,34 @@ def run(args) -> int:
     state = read("state.json", {"history": []})
     history = state["history"]
 
+    if getattr(args, "remake", False):          # owner asked to redo the next video (e.g. it had no AI pictures)
+        nxt = next_slot(cfg, set(), now)
+        nday = nxt.astimezone(tz).date().isoformat()
+        old = [h for h in history if h.get("slot_day") == nday]
+        if old:
+            yt0 = google_io.YouTube(YT_SECRET)
+            for h in old:
+                for key in ("video_id", "short_id"):
+                    if h.get(key):
+                        try:
+                            yt0.delete_video(h[key])
+                            print(f"[remake] deleted the old {key.replace('_id', '')} {h[key]} for {nday}")
+                        except Exception as e:
+                            print(f"[remake] could not delete {h[key]}: {str(e)[:150]}")
+            state["history"] = history = [h for h in history if h.get("slot_day") != nday]
+            write("state.json", state)
+        write(f"draft_{nday}.json", {})              # the remake gets a fresh script (new rules, new thumbnail)
+        args.rewrite = True
+
     taken = {h["slot_day"] for h in history}
     slot = now + dt.timedelta(minutes=20) if args.publish_now else next_slot(cfg, taken, now)
+    # OWNER RULE: make the video on the same Cloudflare "day" (UTC) the picture allowance resets (7 PM New York),
+    # so a video never starts with yesterday's leftover allowance and ends up without AI pictures.
+    if (not args.publish_now and not args.dry_run and aiart.enabled()
+            and now.astimezone(dt.timezone.utc).date() != slot.astimezone(dt.timezone.utc).date()):
+        print(f"[engine] waiting for tonight's picture-allowance reset (7 PM New York) to make the "
+              f"{slot.astimezone(tz):%a %b %d} video - nothing to do yet")
+        return 0
     if not args.publish_now and not args.dry_run and slot - now > dt.timedelta(hours=20):
         print(f"[engine] next slot is {slot.astimezone(tz):%a %b %d} - too early to make it, nothing to do")
         return 0
@@ -232,6 +258,16 @@ def run(args) -> int:
     try:
         wav, mp4, jpg = (os.path.join(work, x) for x in ("v.wav", "v.mp4", "thumb.jpg"))
         built = video.build_main(script, cfg, wav, mp4, seconds=args.seconds)
+        # OWNER RULE: a Veil video is never uploaded without its AI pictures. If Cloudflare couldn't make most of
+        # them, stop now (nothing uploaded); the retry run and the watchdog runs try again later in the night.
+        # Only the very last chance (3-5 AM, right before the slot) may post with the backup look, so a day is
+        # never missed.
+        real = len(video.REAL_PICTURES)
+        need = min(video.MAIN_IMAGES, len(video_scenes(script))) if not args.seconds else 0
+        last_chance = 3 <= now.astimezone(tz).hour < 5 or args.publish_now
+        if not args.dry_run and need and real < 0.7 * need and not last_chance:
+            raise PicturesMissing(f"only {real} of {need} AI pictures could be made (Cloudflare daily allowance or "
+                                  "outage) - not uploading a video without its pictures; trying again later tonight")
         video.thumbnail(script, jpg)
         swav, smp4 = os.path.join(work, "s.wav"), os.path.join(work, "short.mp4")
         short_err = None
@@ -322,6 +358,14 @@ def run(args) -> int:
         shutil.rmtree(work, ignore_errors=True)
 
 
+class PicturesMissing(RuntimeError):
+    """Cloudflare couldn't make the video's pictures - try again later instead of posting plain backgrounds."""
+
+
+def video_scenes(script: dict) -> list[dict]:
+    return [sc for sec in script.get("sections", []) for sc in sec.get("scenes", [])]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
@@ -329,6 +373,7 @@ def main():
     p.add_argument("--check", action="store_true")
     p.add_argument("--seconds", type=float)
     p.add_argument("--rewrite", action="store_true", help="ignore the saved draft and write today's video again")
+    p.add_argument("--remake", action="store_true", help="delete the bot's own next scheduled video and make it again")
     args = p.parse_args()
     # Safety: if the run crashes before the video is uploaded, try again (up to 3 times; the last
     # time with a freshly written script). Never retried once the video is on YouTube - no double posts.
@@ -349,7 +394,7 @@ def main():
         except Exception:
             err = traceback.format_exc()
             print(err)
-            if uploaded["main"] or args.dry_run or attempt == 3:
+            if uploaded["main"] or args.dry_run or attempt == 3 or "PicturesMissing" in err:
                 break
             print(f"[safety] attempt {attempt} crashed before upload - trying again"
                   + (" with a fresh script" if attempt == 2 else ""))
@@ -360,8 +405,14 @@ def main():
         try:
             cfg = load_cfg()
             if os.environ.get("DRIVE_REFRESH_TOKEN") and not args.dry_run:
-                google_io.send_email(cfg["alert_email"], "Veil of Power Zone: today's run FAILED",
-                                     f"<p>No video was scheduled.</p><pre>{err[-3000:]}</pre>")
+                if "PicturesMissing" in err:
+                    google_io.send_email(cfg["alert_email"], "Veil of Power Zone: waiting for AI pictures",
+                                         "<p>Cloudflare couldn't make the video's pictures yet, so nothing was uploaded "
+                                         "(no plain-background video). The bot tries again later tonight; only the "
+                                         "3-5 AM last chance may post with the backup look.</p>")
+                else:
+                    google_io.send_email(cfg["alert_email"], "Veil of Power Zone: today's run FAILED",
+                                         f"<p>No video was scheduled.</p><pre>{err[-3000:]}</pre>")
         except Exception:
             pass
         raise SystemExit(1)

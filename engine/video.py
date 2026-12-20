@@ -53,6 +53,8 @@ REAL_PICTURES: list = []          # (prompt, picture) made for this run's main v
 
 def _pictures(scenes: list[dict], n_images: int, seed0: int) -> list:
     """One picture per group of neighbouring scenes; 'center' scenes reuse the picture before them."""
+    if n_images == MAIN_IMAGES:
+        REAL_PICTURES.clear()                     # count only this video's pictures (a retry starts fresh)
     groups = max(1, min(n_images, len(scenes)))
     pics, cache = [], {}
     for i, s in enumerate(scenes):

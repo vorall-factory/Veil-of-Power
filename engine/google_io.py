@@ -208,6 +208,9 @@ class YouTube:
         r = self.svc.channels().list(part="snippet,contentDetails", mine=True).execute(num_retries=3)
         return r["items"][0]
 
+    def delete_video(self, video_id: str):
+        self.svc.videos().delete(id=video_id).execute(num_retries=3)
+
     def comment_threads(self, channel_id: str, page_token: str | None = None) -> dict:
         """One page (up to 100) of comment threads on all the channel's videos, newest first."""
         return self.svc.commentThreads().list(

@@ -2,7 +2,7 @@ name: Safety watchdog
 
 on:
   schedule:                  # five checks a day, so any crash is repaired within hours
-    - cron: "7 18 * * *"     # 1:07 PM New York
+    - cron: "37 0 * * *"     # 7:37 PM New York - after the 7 PM picture-allowance reset (never earlier)
     - cron: "7 2 * * *"      # 9:07 PM
     - cron: "37 4 * * *"     # 11:37 PM
     - cron: "37 6 * * *"     # 1:37 AM

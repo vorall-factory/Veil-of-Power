@@ -113,3 +113,9 @@ def fallback(seed: int = 0, size: tuple[int, int] = (1024, 1024)) -> Image.Image
         r = rng.uniform(0.25, 0.6) * w
         dr.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(120, 92, 40), width=2)
     return img.filter(ImageFilter.GaussianBlur(1.2))
+
+
+def enabled() -> bool:
+    """Cloudflare pictures are set up for this run (keys present and not a practice run with budget 0)."""
+    return bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+                and BUDGET > 0)
