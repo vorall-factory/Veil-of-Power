@@ -201,7 +201,8 @@ def thumbnail(script: dict, jpg: str):
     2) if Cloudflare can't make one, the most attention-grabbing picture from the video itself;
     3) only if the video has no AI pictures at all, the plain background."""
     th = script["thumbnail"]
-    img = aiart.generate(th.get("image") or th["text"], seed=4242)
+    seed = 4242 + zlib.crc32(str(script.get("title", "")).encode()) % 100000   # each video its own picture
+    img = aiart.generate(th.get("image") or th["text"], seed=seed)
     if img is None:
         img = _pick_for_thumbnail(script)
     if img is None:

@@ -176,6 +176,10 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
                            scenes_lo=int(minutes * 6), scenes_hi=int(minutes * 7.5))
+    recent = cfg.get("recent_thumbs") or []
+    if recent:                                     # OWNER RULE: every video gets its own thumbnail
+        prompt += ("\nTHUMBNAIL WORDS ALREADY USED on this channel - never repeat or closely copy any of these, and "
+                   "make the thumbnail picture a different scene from earlier videos: " + "; ".join(recent[-60:]))
     best = None
     for attempt in range(3):
         out = ask(prompt, model, temperature=0.9)
@@ -214,3 +218,31 @@ def make_plain(script: dict, cfg: dict, model: str) -> None:
     if yt.get("description"):
         yt["description"] = plain.simplify_text(yt["description"], ask, model, ch, label="description")
     script["words"] = words(script)
+
+
+def fresh_thumbnail(script: dict, recent: list[str], model: str) -> None:
+    """OWNER RULE: never the same thumbnail twice. If this video's thumbnail words match a recent video's,
+    ask for new words (and a new picture idea) for this video. Never raises."""
+    th = script.get("thumbnail") or {}
+    norm = lambda t: "".join(ch for ch in str(t).upper() if ch.isalnum())
+    used = {norm(t) for t in recent if t}
+    if not th.get("text") or norm(th["text"]) not in used:
+        return
+    try:
+        out = ask("A YouTube thumbnail for the video \"" + str(script.get("title", "")) + "\" repeats words already "
+                  "used on the channel. Write NEW ones that stop the scroll: 2-4 huge everyday words that challenge, "
+                  "warn or tease the viewer (different from all of these: " + "; ".join(recent[-60:]) + "), the 1-2 "
+                  "strongest words to highlight, and a new bold close-up picture idea with tension (a face or people, "
+                  "subject on the right).\nReturn JSON: {\"text\": \"...\", \"underline\": \"...\", \"image\": \"...\"}",
+                  model, temperature=0.9)
+        if isinstance(out, list):
+            out = out[0] if out and isinstance(out[0], dict) else {}
+        if isinstance(out, dict) and out.get("text") and norm(out["text"]) not in used:
+            th.update(text=txt(out["text"], 40), underline=txt(out.get("underline") or "", 40),
+                      image=txt(out.get("image") or th.get("image", ""), 400))
+            if th["underline"] and th["underline"].lower() not in th["text"].lower():
+                th["underline"] = ""
+            script["thumbnail"] = th
+            print(f"[thumbnail] words were already used - new ones: {th['text']}")
+    except Exception as e:
+        print(f"[thumbnail] could not refresh repeated words ({str(e)[:80]})")

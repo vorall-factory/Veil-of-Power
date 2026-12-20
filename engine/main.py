@@ -214,6 +214,7 @@ def run(args) -> int:
         plan = plan_video(cfg, history, day)
         cfg["schedule"]["minutes"] = plan["minutes"]
         topic = topics.choose(cfg, history, popular, model)
+        cfg["recent_thumbs"] = [h.get("thumb_text") for h in history[-60:] if h.get("thumb_text")]
         script = writer.write(topic, cfg, model, plan)
         write(f"draft_{day}.json", script)        # saved: a retry or the real run reuses this exact video
     else:
@@ -221,6 +222,7 @@ def run(args) -> int:
         script = writer.normalise(script)       # re-check drafts saved by older versions of the bot
         script["topic"] = topic or {}
         print(f"[engine] using the saved draft: \"{script['title']}\"")
+    writer.fresh_thumbnail(script, [h.get("thumb_text") for h in history[-60:] if h.get("thumb_text")], model)
     if not script.get("plain_checked"):          # OWNER RULE: easy to understand for everyone (engine/plain.py)
         writer.make_plain(script, cfg, model)
         script["plain_checked"] = True
@@ -269,7 +271,8 @@ def run(args) -> int:
             raise
         topic = script.get("topic", {})
         history.append({"slot_day": day, "video_id": vid, "title": title, "topic": topic.get("topic", ""),
-                        "pillar": topic.get("pillar", ""), 
+                        "pillar": topic.get("pillar", ""),
+                        "thumb_text": (script.get("thumbnail") or {}).get("text", ""),
                         "publish_at": slot.isoformat(), "made": now.isoformat()})
         write("state.json", state)                 # saved first: a later error can never cause a double upload
         report = [f"<p>✅ <b>{title}</b> scheduled for {slot.astimezone(tz):%A %b %d, %I:%M %p} "
