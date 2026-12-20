@@ -69,8 +69,15 @@ ALSO WRITE
 - title: max 65 characters, curiosity + power (e.g. "How to Control a Room Without Saying a Word",
   "7 Silent Signs of a High-Value Man", "Why Calm Men Are Feared"). No clickbait lies.
 - Never use emoji or the characters < and > anywhere (the font can't draw emoji; YouTube rejects < >).
-- thumbnail: 2-5 huge words (different from the title), the word(s) to highlight, and an image description
-  (one dramatic picture, e.g. a marble statue face half in shadow).
+- thumbnail (OWNER RULE: it must STOP THE SCROLL - provocative = impossible to ignore, not explicit):
+  text: 2-4 huge words (different from the title) that challenge, warn or tease the viewer, creating a curiosity gap
+  the video answers - e.g. "STOP REACTING", "SHE'S TESTING YOU", "NEVER EXPLAIN", "THEY FEAR THIS", "YOU'RE BEING PLAYED".
+  Never calm labels ("THE POWER OF SILENCE"). Everyday words only. The highlight = the 1-2 strongest words.
+  image: ONE bold close-up moment with tension and a clear subject, readable even when tiny on a phone - a face or
+  people, never an empty room or a wide calm scene. E.g. a man's intense stare straight into the camera, half his
+  face in candlelight; a king on his throne looking down at a kneeling rival; two men face to face, inches apart;
+  a woman whispering into a powerful man's ear while he smirks; a hand moving a chess piece to checkmate.
+  Strong light against dark, one bright focal point, the subject on the RIGHT side (the words go on the left).
 - short: a stand-alone 40-55 second vertical Short with one principle from the video (95-125 words in 5-8 scenes),
   a strong hook in the first sentence, ending with a line that makes people want the full video. Same scene fields
   (layout ignored). Its title: max 70 characters.

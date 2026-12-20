@@ -48,7 +48,7 @@ def _timeline(scenes: list[dict], cfg: dict, gaps: list[float]):
     return plan, (np.concatenate(parts) if parts else np.zeros(SR, np.float32))
 
 
-REAL_PICTURES: list = []          # the AI pictures made for this run's main video (not the plain fallbacks)
+REAL_PICTURES: list = []          # (prompt, picture) made for this run's main video (not the plain fallbacks)
 
 
 def _pictures(scenes: list[dict], n_images: int, seed0: int) -> list:
@@ -62,7 +62,7 @@ def _pictures(scenes: list[dict], n_images: int, seed0: int) -> list:
             prompt = scenes[first].get("image") or s.get("image") or s["caption"]
             img = aiart.generate(prompt, seed=seed0 + g)
             if img is not None:
-                REAL_PICTURES.append(img)              # kept so the thumbnail can use the video's best picture
+                REAL_PICTURES.append((prompt, img))    # kept so the thumbnail can use the video's best picture
             cache[g] = img if img is not None else aiart.fallback(seed0 + g)
         pics.append(cache[g])
     st = aiart.stats()
@@ -171,15 +171,39 @@ def _striking(img) -> float:
     return min(detail, 900) / 9 + contrast * 1.5 + sat * 0.4 - dark_penalty
 
 
+def _pick_for_thumbnail(script: dict) -> object | None:
+    """The video picture that would stop the scroll: Gemini reads what each picture shows and picks the most
+    attention-grabbing one (a face, tension, a confrontation); if Gemini can't answer, the most striking by eye."""
+    if not REAL_PICTURES:
+        return None
+    try:
+        from .gemini import ask
+        listing = "\n".join(f"{i}: {p[:220]}" for i, (p, _) in enumerate(REAL_PICTURES))
+        out = ask("You pick the YouTube thumbnail picture for the video \"" + str(script.get("title", "")) + "\".\n"
+                  "The thumbnail must STOP THE SCROLL: pick the picture that is most impossible to ignore when tiny on "
+                  "a phone - a face or people close up, tension, a confrontation, power, a clear subject. Never an "
+                  "empty room, a landscape or a calm wide scene.\nPictures (number: what it shows):\n" + listing +
+                  '\nReturn JSON: {"pick": <number>}', "gemini-flash-latest", temperature=0.2)
+        if isinstance(out, list):
+            out = out[0] if out and isinstance(out[0], dict) else {}
+        i = int((out or {}).get("pick"))
+        if 0 <= i < len(REAL_PICTURES):
+            print(f"[thumbnail] Gemini picked video picture {i}: {REAL_PICTURES[i][0][:80]}")
+            return REAL_PICTURES[i][1]
+    except Exception as e:
+        print(f"[thumbnail] Gemini pick skipped ({str(e)[:80]})")
+    return max((img for _, img in REAL_PICTURES), key=_striking)
+
+
 def thumbnail(script: dict, jpg: str):
-    """OWNER RULE: the thumbnail is always a real picture, never the plain background.
-    1) a picture made just for the thumbnail; 2) if Cloudflare can't make one, the most eye-catching picture
-    from the video itself; 3) only if the video has no AI pictures at all, the plain background."""
+    """OWNER RULE: the thumbnail is always a real, attention-grabbing picture, never the plain background.
+    1) a picture made just for the thumbnail (writer.py asks for a bold close-up with tension);
+    2) if Cloudflare can't make one, the most attention-grabbing picture from the video itself;
+    3) only if the video has no AI pictures at all, the plain background."""
     th = script["thumbnail"]
     img = aiart.generate(th.get("image") or th["text"], seed=4242)
-    if img is None and REAL_PICTURES:
-        img = max(REAL_PICTURES, key=_striking)
-        print(f"[thumbnail] using the most eye-catching picture from the video ({len(REAL_PICTURES)} to choose from)")
+    if img is None:
+        img = _pick_for_thumbnail(script)
     if img is None:
         print("[thumbnail] no AI picture available - plain background")
         img = aiart.fallback(4242)
