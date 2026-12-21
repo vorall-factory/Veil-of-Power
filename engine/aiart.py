@@ -33,6 +33,7 @@ STEPS = int(os.environ.get("AIART_STEPS", "4"))          # owner choice: 4 steps
 _used = 0
 _failures = 0
 _disabled = False
+_busy_waits = 0                 # how often Cloudflare said "busy, try later" this run
 
 
 def stats() -> dict:
@@ -45,7 +46,7 @@ def _key(prompt: str, seed: int) -> str:
 
 def generate(prompt: str, seed: int = 0) -> Image.Image | None:
     """One picture for this prompt, or None (the caller then uses fallback())."""
-    global _used, _failures, _disabled
+    global _used, _failures, _disabled, _busy_waits
     prompt = " ".join(str(prompt or "").split())[:600]
     if not prompt:
         return None
@@ -71,15 +72,30 @@ def generate(prompt: str, seed: int = 0) -> Image.Image | None:
                 print(f"[aiart] Cloudflare refused the login ({r.status_code}) - check CLOUDFLARE_API_TOKEN; using fallback pictures")
                 _disabled = True
                 break
-            if r.status_code == 429 or "daily" in r.text.lower() and "limit" in r.text.lower():
-                print("[aiart] free daily allowance used up - the rest of today's pictures use the fallback look")
-                _disabled = True
-                break
+            low = r.text.lower()
+            if r.status_code == 429 or ("daily" in low and "limit" in low and not r.ok):
+                # Two different "429"s: the real free daily allowance (stop for tonight) and Cloudflare being busy
+                # or rate-limiting for a moment (wait and try again). Cloudflare's own reply is always printed,
+                # so a failure email shows the real reason instead of a guess.
+                print(f"[aiart] Cloudflare said {r.status_code}: {r.text[:300]}")
+                if "neuron" in low or "allocation" in low or ("daily" in low and "limit" in low):
+                    print("[aiart] free daily allowance used up - the rest of today's pictures use the fallback look")
+                    _disabled = True
+                    break
+                _busy_waits += 1
+                if _busy_waits > 12:                # busy for a long time (about 10 minutes in all): stop asking
+                    print("[aiart] Cloudflare stayed busy - the rest of this run's pictures use the fallback look")
+                    _disabled = True
+                    break
+                time.sleep(min(90, 15 * (attempt + 1)))
+                continue
             if r.status_code == 400:
                 # a 400 never fixes itself on retry: show Cloudflare's own reason (e.g. wrong account ID) and stop asking
                 print(f"[aiart] Cloudflare said 400: {r.text[:400]}")
                 _disabled = True
                 break
+            if not r.ok:
+                print(f"[aiart] Cloudflare said {r.status_code}: {r.text[:300]}")
             r.raise_for_status()
             data = r.json()
             b64 = (data.get("result") or {}).get("image") if isinstance(data, dict) else None
