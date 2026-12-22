@@ -27,10 +27,19 @@ F_SAFE = os.path.join(ROOT, "assets", "fonts", "LiberationSerif-Bold.ttf")
 WHITE = (245, 240, 230)
 GOLD = (201, 162, 74)
 
+# OWNER RULE (Dec 22 2026): crystal clear even on a 55-inch TV - the main video is 1440p. The 16:9 layouts are
+# written in 1920x1080 design units and scaled by UP; the camera move only ever shrinks the picture (see _cover).
+UP = 2560 / 1920
+
+
+def _up(v):
+    return tuple(int(round(x * UP)) for x in v)
+
+
 # layout -> canvas size, caption box (x, y, w, h), max font size, font
 LAYOUTS = {
-    "full":     ((1920, 1080), (180, 770, 1560, 250), 92, F_CAPTION),
-    "center":   ((1920, 1080), (240, 230, 1440, 620), 124, F_TITLE),
+    "full":     (_up((1920, 1080)), _up((180, 770, 1560, 250)), round(92 * UP), F_CAPTION),
+    "center":   (_up((1920, 1080)), _up((240, 230, 1440, 620)), round(124 * UP), F_TITLE),
     "vertical": ((1080, 1920), (70, 1180, 940, 520), 104, F_CAPTION),
     "thumb":    ((1280, 720), (50, 70, 660, 580), 150, F_TITLE),
 }
@@ -81,7 +90,11 @@ def _cover(img: Image.Image, w: int, h: int, extra: float = 1.14) -> np.ndarray:
     im = img.resize((max(W, int(img.width * s + 0.5)), max(H, int(img.height * s + 0.5))), Image.LANCZOS)
     x0, y0 = (im.width - W) // 2, max(0, int((im.height - H) * 0.35))
     im = im.crop((x0, y0, x0 + W, y0 + H))
-    return np.ascontiguousarray(np.asarray(im)[..., ::-1])
+    out = np.ascontiguousarray(np.asarray(im)[..., ::-1])
+    if s > 1.2:                       # enlarged picture: a gentle unsharp mask brings back edge crispness
+        soft = cv2.GaussianBlur(out, (0, 0), 0.8 * s)
+        out = cv2.addWeighted(out, 1.45, soft, -0.45, 0)
+    return out
 
 
 @lru_cache(maxsize=96)
@@ -131,10 +144,10 @@ def overlay(text: str, underline: str, layout: str):
                 d.line([(run[0], uy), (run[1], uy)], fill=GOLD + (255,), width=max(4, int(size * 0.07)))
             y += lh
     if layout != "thumb":                                            # small VP seal, top left
-        s = 1.0 if layout != "vertical" else 1.3
+        s = 1.3 if layout == "vertical" else cw / 1920
         r = int(30 * s)
         cx, cy = int(70 * s), int(70 * s)
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GOLD + (200,), width=3)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GOLD + (200,), width=max(3, round(3 * s)))
         sf = _font(F_TITLE, int(24 * s))
         tw = d.textlength("VP", font=sf)
         d.text((cx - tw / 2, cy - 15 * s), "VP", font=sf, fill=GOLD + (220,))
