@@ -8,7 +8,7 @@ const { G, box, glow } = k, PI = Math.PI, UP = new T.Vector3(0, 1, 0), S = windo
 const W = world(S.place, S.sky, seed), { A, wet } = W, floor = wet ? 0 : D - 0.13;
 // ---------- everybody
 const COATS = [0x1f8aa0, 0x7a2ad0, 0xd0303a, 0xf0a01a, 0x2a4ad0, 0xe04a8a, 0x2a8a4a, 0xe0602a];
-const make = (o, i) => (o.kind == "yony" ? k.yony(A, 0, 0, { light: 12 }) : k.folk(A, 0, 0, { ...o, coat: o.coat ?? COATS[(i * 3 + seed) % 8], k: o.small ? 0.72 : o.big ? 1.25 : 1, hair: o.kind == "human" || o.kind == "tree" || o.kind == "mushroom" ? o.hair ?? [0x2a1410, 0xd0701a, 0xe8c04a, 0x8a1f2a][(i + seed) % 4] : undefined }));
+const make = (o, i) => (o.kind == "yony" ? k.yony(A, 0, 0, { light: 12 }) : k.folk(A, 0, 0, { ...o, coat: o.coat ?? COATS[(i * 3 + seed) % 8], k: o.small ? 0.72 : o.big ? 1.25 : 1, hair: o.kind == "mushroom" ? [0xe0203a, 0xffa02a, 0x3a6af0, 0xff5ab0][(i + seed) % 4] : o.kind == "human" || o.kind == "tree" ? o.hair ?? [0x2a1410, 0xd0701a, 0xe8c04a, 0x8a1f2a][(i + seed) % 4] : undefined }));
 const cast = { yony: make({ kind: "yony" }) };
 Object.entries(S.cast || {}).forEach(([n, o], i) => { if (n != "yony") cast[n] = make(o, i); });
 const kinds = ["fox", "owl", "frog", "cat", "rabbit", "mushroom", "bear", "candle", "crow", "pumpkin"].filter((q) => !Object.values(S.cast || {}).some((o) => o.kind == q)), extras = [0, 1, 2, 3, 4].map((i) => make({ kind: kinds[(i + seed) % kinds.length], small: i == 2 }, i + 4));
@@ -48,7 +48,7 @@ const VIEW = {
   face: { from: [[5.5, 6.5, -38 + 14.5 * far], [3.2, 8.8, -38 + 17 * far]], look: [[0, fy - 0.6, -37], [0, fy, -37]], fov: 60, feel: "big", sfx: [["low", 0.1]] },
   step: { from: [0.9, 2.9, 6.6], look: [0, 6.2, -20], fov: 58 * (wideBody > 1 ? 1.1 : 1), feel: "big", sfx: [["stomp", 1.0], [wet ? "wave" : "rumble", 1.1, 0.8]] },
   behind: { from: [[0.7, 2.0, 3.3], [0.4, 1.9, 2.7]], look: [[0, 3.8, -6], [0, 4.1, -6]], fov: 60, feel: "big", sfx: [["low", 0.2, 0.7]] },
-  people: { from: [[1.6, 2.45, -6.5], [1.1, 2.35, -6.0]], look: [0, 1.95, -2.5], fov: 48, feel: "still" },
+  people: { from: [[1.7, 2.5, -7.5], [1.2, 2.4, -7.0]], look: [0, 1.95, -2.5], fov: 48, feel: "still" },
   close: { from: [[-1.0, 2.25, -5.9], [-0.5, 2.25, -5.0]], look: [0.02, 2.15, -2.6], fov: 42, feel: "hush" },
   arrive: { from: [[0.3, 1.45, -7.4], [0.2, 1.6, -5.2]], look: [[0, 2.6, 4], [0, 2.3, 3]], fov: 48, feel: "still", sfx: [["steps", 0.2], ["steps", 1.7]] },
   travel: { from: [[5.6, 2.1 + land, -15.5], [4.9, 1.8 + land, -21.5]], look: [[0, 1.2 + land, -13], [0, 1.1 + land, -18]], fov: 50, feel: "still", sfx: wet ? [["row", 0.1], ["row", 1.3]] : S.travel == "horse" ? [["gallop", 0.1, 0.7], ["gallop", 1.8, 0.7]] : [["steps", 0.1], ["steps", 1.6]] },
@@ -67,7 +67,7 @@ const VIEW = {
   many: { from: [[-5, 6.4, 4], [-2.5, 7.4, 5]], look: [[1, 1.2, -16], [0.5, 1.4, -18]], fov: 62, feel: "still", sfx: ["sea"] },
   huge: { from: [[-5.0, 1.2 + land, -6], [-3.0, 1.4 + land, -9]], look: [[0, 6.5, -34], [0, 7.6, -34]], fov: 64, feel: "big", sfx: [["low", 0]] },
   gone: { from: [[-3.6, 4.4, 4.4], [-2.2, 5.0, 5.0]], look: [[0.4, 2.4, -14], [0.2, 2.8, -16]], fov: 60, feel: "hush", sfx: ["sea"] },
-  poster: { from: [[0.3, 2.0, 2.2], [0.3, 2.0, 2.2]], look: [[0, 3.9, -6], [0, 3.9, -6]], fov: 62, feel: "big" },
+  poster: { from: [[0.25, 2.1, 2.5], [0.25, 2.1, 2.5]], look: [[0, 3.75, -6], [0, 3.75, -6]], fov: 64, feel: "big" },
   last: { from: [[0.5, 2.35, -4.4], [0.7, 2.6, -3.0]], look: [[0, 1.9, -9], [0, 4.6, -26]], fov: 54, feel: "hush", sfx: [["low", 2.2, 0.9]] },
 };
 export const SHOTS = S.shots.map((s, i) => {
@@ -85,7 +85,7 @@ function act(o, what, u, d, t, i) {
   else if (what == "point") l.rotation.set(-1.45, 0, -0.35);
   else if (what == "shake") h.rotation.y = 0.32 * Math.sin(u * 6) * sm(0.1, 0.4, u);
   else if (what == "nod") h.rotation.x = 0.22 * Math.abs(Math.sin(u * 4.5));
-  else if (what == "scared") { l.rotation.set(-2.7, 0, 0.35 + 0.08 * w); r.rotation.set(-2.7, 0, -0.35 - 0.08 * w); o.position.x += 0.02 * Math.sin(t * 40); h.rotation.x = -0.12; }
+  else if (what == "scared") { l.rotation.set(0, 0, -2.5 + 0.1 * w); r.rotation.set(0, 0, 2.5 - 0.1 * w); o.position.x += 0.02 * Math.sin(t * 40); h.rotation.x = -0.12; }
   else if (what == "sad" || what == "cry") { h.rotation.x = 0.42; o.rotation.x = 0.06; if (what == "cry") { l.rotation.set(-2.2, 0, 0.45); r.rotation.set(-2.2, 0, -0.45); o.position.y += 0.02 * Math.abs(Math.sin(t * 12)); } }
   else if (what == "happy" || what == "jump") { o.position.y += 0.3 * Math.abs(Math.sin(t * 5 + i)); l.rotation.set(0, 0, -2.6); r.rotation.set(0, 0, 2.6); }
   else if (what == "dance") { o.rotation.z = 0.16 * Math.sin(t * 6 + i); l.rotation.set(0, 0, -1.6 - 0.9 * w); r.rotation.set(0, 0, 1.6 - 0.9 * w); o.position.y += 0.1 * Math.abs(Math.sin(t * 6 + i)); }
@@ -102,12 +102,12 @@ const put = (o, x, y, z, ry = 0) => { o.visible = true; o.position.set(x, y, z);
 const lerp = (a, b, q) => a.map((x, i) => mix(x, b[i], q));
 export function pose(s, t, u, e, d) {
   const v = s.view, noon = s.time == "morning", T0 = Math.min(d, 3), p = sm(0.12 * T0, 0.72 * T0, u), does = s.does || "", soft = ["warm", "sad", "happy"].includes(s.feel) ? 1 : s.feel == "funny" ? 0.5 : 0;
-  let g = { seen: false, z: -38, y: 0, nod: 0.12, side: 0, tilt: 0, mouth: 0.05, eye: 1, chest: 0, L: [-6.2, 2.2, 5], R: [6.2, 2.2, 5], flatL: 0, flatR: 0, curl: 0.35, soft }, near = [0, -4], shake = 0, wetU = -1, at = [0, -30, 1], look;
+  let g = { seen: false, z: -38, y: 0, nod: 0.12, side: 0, tilt: 0, mouth: 0.05, eye: 1, chest: 0, L: [-6.2, 2.2, 5], R: [6.2, 2.2, 5], flatL: 0, flatR: 0, curl: 0.35, soft }, near = [0, -4], shake = 0, wetU = -1, at = [0, -30, 1], look, from0;
   everybody.forEach((o) => { o.visible = false; reset(o); }); for (const n in T1) T1[n].visible = false; for (const n in many) many[n].visible = false; for (const n in huge) huge[n].visible = false;
   crate.visible = skiff.visible = shade.visible = false; horses.forEach((h) => (h.visible = false)); sill.visible = v == "window" || !noon; shut.forEach(([o, h]) => (o.rotation.y = -h * 2.6)); tears.forEach((q) => (q.visible = false));
   let raise = 0;
   const who = (s.who || []).map((q) => q.split(":")).filter(([n]) => cast[n]).slice(0, 3), bob = wet ? 0.05 * Math.sin(t * 1.5) : 0, sway = wet ? 0.03 * Math.sin(t * 1.1) : 0;
-  const person = (n, x, y, z, ry, what, i = 0) => { const o = cast[n]; put(o, x, y, z, ry); act(o, what || "stand", u, d, t, i); if (n == "yony" && what == "lantern") raise = p; if (what == "hold" && s.thing) { const q = T1[s.thing]; put(q, x + Math.sin(ry) * 0.42, y + 0.62, z + Math.cos(ry) * 0.42, ry); q.scale.setScalar(0.62); } return o; };
+  const person = (n, x, y, z, ry, what, i = 0) => { const o = cast[n]; put(o, x, y, z, ry); act(o, what || "stand", u, d, t, i); if (n == "yony" && what == "lantern") raise = p; if (what == "hold" && s.thing) { const q = T1[s.thing], z0 = o.scale.x, tall = ["ladder", "bed", "table", "door", "umbrella", "wheel"].includes(s.thing) ? 0.3 : 0.44; put(q, x + Math.sin(ry) * 0.44 * z0, y + 0.52 * z0, z + Math.cos(ry) * 0.44 * z0, ry); q.scale.setScalar(tall * z0); } return o; };
   const inBoat = (n, x, y, z, ry, turnY, what) => { put(skiff, x, y + bob + (y < 0.05 ? 0.13 : 0), z, ry); skiff.rotation.z = sway; oars.forEach(([o, q]) => { o.rotation.x = 0.35; o.rotation.y = q * 1.35; }); return person(n, x, y + bob + 0.12, z, ry + turnY, what); };
   const hero = who[0]?.[0] || "yony", doing = who[0]?.[1];
   const palm = (y, x = -1.5, z = 8.2) => { g.L = [x, y, z]; g.flatL = 1; g.curl = 0.12; person(hero, x, g.y + y + 0.36, g.z + z + 1.5, v == "on_hand" ? PI + 0.1 : PI, doing); who.slice(1, 2).forEach(([n, w], i) => person(n, x + 1.0, g.y + y + 0.36, g.z + z + 1.3, v == "on_hand" ? PI + 0.1 : PI, w, i + 1)); };
@@ -132,8 +132,8 @@ export function pose(s, t, u, e, d) {
   if (v == "face") { there(); near = [0, -34]; g.nod = mix(0.35, 0.1, sm(0, 1.1, u)); }
   if (v == "step") { there(); g.z = mix(-46, -37, sm(0.2, 1.15, u)); g.y = 0.9 * Math.sin(PI * clamp((u - 0.2) / 0.95)); shake = Math.max(0, 1 - Math.abs(u - 1.25) * 1.7); (who.length ? who : [["yony", "stand"]]).forEach(([n, w], i) => { const o = person(n, [-0.45, 0.95, 0.25][i], D, 1.6 - 0.5 * i, PI, w, i); o.position.y += 0.22 * Math.max(0, Math.sin(PI * clamp((u - 1.15) / 0.35))); }); }
   if (v == "behind") { there(); g.z = -31; g.nod = 0.35; near = [0, -3]; (who.length ? who : [["yony", ""]]).forEach(([n, w], i, l) => person(n, l.length == 1 ? 0.1 : [-0.62, 0.62, 0][i], D, -2.2 + (i == 2 ? 0.9 : 0), 0.15 - 0.2 * i, w, i)); }
-  if (v == "poster") { there(); g.z = -19; g.y = -2.2 - (F[1] > 14 ? 1.5 : 0); g.nod = 0.42; near = [0, -6]; g.L = [-5.4, 9.5, 8]; g.R = [5.4, 9.5, 8]; g.curl = 0.8; person(hero, 0.05, D, -1.9, 0.1, doing); }
-  if (v == "people" || v == "close") { const l = (who.length ? who : [["yony", ""]]).slice(0, v == "close" ? 1 : 3), hug = l.length == 2 && l.some(([, w]) => w == "hug" || w == "hold"); if (l.length == 3) look = [0, 1.95, -2.2]; l.forEach(([n, w], i) => person(n, l.length == 1 ? 0.05 : l.length == 2 ? [0.6, -0.5][i] : [0.95, -0.95, 0][i], D, -2.5 + (i == 2 ? 0.5 : 0), l.length == 2 && hug ? PI + [0.75, -0.75][i] : PI - s.side * 0.08 + (l.length > 1 ? [0.3, -0.3, 0][i] : 0), w, i)); }
+  if (v == "poster") { there(); g.z = -19; g.y = -2.2 - (F[1] > 14 ? 1.5 : 0); g.nod = 0.42; near = [0, -6]; g.L = [-5.4, 9.5, 8]; g.R = [5.4, 9.5, 8]; g.curl = 0.8; person(hero, 0.1, D, cast[hero].scale.x < 1 ? 0.25 : -0.75, 0.08, doing); }
+  if (v == "people" || v == "close") { const l = (who.length ? who : [["yony", ""]]).slice(0, v == "close" ? 1 : 3); const one = cast[l[0][0]].scale.x; if (v == "close" && one != 1) { const y = D + 1.25 * one, f = lerp(s.from[0], s.from[1], e); look = [0.02, y, -2.6]; from0 = [f[0], y + 0.15, -2.6 + (f[2] + 2.6) * (one < 1 ? 0.8 : 1.15)]; } const hug = l.length == 2 && l.some(([, w]) => w == "hug" || w == "hold"); if (l.length == 3) look = [0, 1.95, -2.2]; if (l.length == 1 && v == "people") look = [0.05, 1.95, -2.5]; l.forEach(([n, w], i) => person(n, l.length == 1 ? 0.05 : l.length == 2 ? [0.6, -0.5][i] : [0.95, -0.95, 0][i], D, -2.5 + (i == 2 ? 0.5 : 0), l.length == 2 && hug ? PI + [0.75, -0.75][i] : PI - s.side * 0.08 + (l.length > 1 ? [0.3, -0.3, 0][i] : 0), w, i)); }
   if (v == "arrive") { const o = person(hero, 0, D, mix(5.4, 0.3, clamp(u / d)), PI, doing); o.position.y += 0.05 * Math.abs(Math.sin(u * 6)); near = [0, 0]; }
   if (v == "travel") {
     const z = mix(-13, -19, u / d); near = [0, -18]; const sadl = wet ? "boat" : S.travel == "horse" ? "horse" : "walk";
@@ -148,7 +148,7 @@ export function pose(s, t, u, e, d) {
   if (v == "inside" || v == "inside_close") { there(); near = [0, -33]; g.nod = 0.35; g.chest = v == "inside" ? sm(0.1 * d, 0.6 * d, u) : 1; g.L = [-6.4, 4.5, 6]; if (v == "inside" && who[0]) { g.L = [-4.6, 10.2, 7.4]; g.flatL = 1; person(hero, -4.6, 10.56, -29.1, PI - 0.4, doing); } }
   if (v == "kneel") { there(); g.z = -20; const q = sm(0, Math.min(1.3, d * 0.6), u); g.y = mix(-1, -6.2, q) - (F[1] > 14 ? 1 : 0); g.curl = 0.05; const y = mix(8, 6.7, q); g.R = [2.3, y, 9.6]; g.flatR = 1; g.L = [-2.3, y, 9.6]; g.flatL = 1; g.nod = 0.5; g.soft = 1; near = [0, -13]; who.forEach(([n, w], i) => person(n, [-2.2, 2.2, -1.3][i], g.y + y + 0.36, -8.8, [0.2, -0.2, 0.1][i], w, i)); if (s.thing && !who.some(([, w]) => w == "hold")) { put(T1[s.thing], who.length < 2 ? 2.2 : 0, who.length < 2 ? g.y + y + 0.36 : D, who.length < 2 ? -8.8 : -8, 0); T1[s.thing].scale.setScalar(1.1); } }
   if (v == "town" || v == "crowd") { near = [0, 0]; const l = [...who.map(([n, w]) => [cast[n], w]), ...(v == "crowd" || !who.length ? extras.map((o) => [o, who[0]?.[1] == "lantern" ? "look_up" : who[0]?.[1] || (s.feel == "scary" ? "run" : soft ? "wave" : "stand")]) : [])].slice(0, 7); const X = v == "town" ? [[-3.2, 3.4], [2.6, 3.2], [1.0, 2.4], [-1.4, 2.6], [-0.2, 3.6], [4.2, 3.8], [-4.4, 4]] : [[-0.55, -2.4], [0.6, -2.2], [0.05, -0.9], [-1.5, 2.2], [1.6, 2.4], [-2.8, 2.8], [3.0, 3.0]]; l.forEach(([o, w], i) => { put(o, X[i][0], D, X[i][1], PI); act(o, w, u, d, t, i); if (o == yony && w == "lantern") raise = p; }); }
-  if (v == "window") { near = [0, 8]; const o = person(hero, -0.5, 1.37, 8.62, PI, doing == "scared" ? "stand" : doing); o.userData.head.rotation.y = 0.5 * Math.sin(u * 3.5) * (1 - sm(0.4, 0.6, u)); if (does != "stay") { const q = sm(0.6, 0.86, u); shut.forEach(([a, h]) => (a.rotation.y = -h * 2.6 * (1 - q))); } }
+  if (v == "window") { near = [0, 8]; const o = person(hero, -0.5, 1.37, 8.62, PI, doing == "scared" ? "stand" : doing); o.userData.head.rotation.y = 0.5 * Math.sin(u * 3.5) * (1 - sm(0.4, 0.6, u)); if (does != "stay") { const q = sm(0.6, 0.86, u); shut.forEach(([a, h]) => (a.rotation.y = -h * 2.6 * (1 - q))); if (q == 1) o.visible = false; } }
   if (v == "thing") { put(crate, 0, D, -2.5, 0.3); const q = T1[s.thing || "lantern"]; put(q, 0, D + 0.57, -2.5, PI + 0.35 * Math.sin(u * 0.8)); q.scale.setScalar(s.thing == "table" || s.thing == "bed" || s.thing == "ladder" ? 0.6 : 0.9); if (who[0]) person(hero, 1.05 * -s.side, D, -1.7, PI + 0.3 * -s.side, doing); }
   if (v == "huge") { near = [0, -30]; const q = huge[s.thing || "door"]; if (q) { q.visible = true; q.position.set(0, does == "rise" ? mix(-18, 0.4, sm(0.1 * d, 0.7 * d, u)) : 0.4, -36); if (does == "rise") { shake = 0.25; wetU = u - 0.4; at = [0, -33, 2.2]; } } if (who[0]) person(hero, 0.6 * s.side, wet ? D : D - 0.1, wet ? -8 : -13, PI, doing); }
   if (v == "last") { put(crate, 0, D - 0.35, -7.2, 0.2); const q = T1[s.thing || "lantern"]; put(q, 0, D + 0.22, -7.2, PI); q.rotation.y = 0.2; q.scale.setScalar(0.95); near = [0, -8]; if (does != "absent") { const r = sm(0.36 * d, 0.68 * d, u); g.seen = r > 0; g.z = -44; g.y = mix(-24, wet ? -8 : -7, r); g.eye = r; g.nod = 0.1; } if (who[0]) { person(hero, 1.0 * -s.side, D, -8.0, 0.35 * s.side, doing); } }
@@ -160,11 +160,11 @@ export function pose(s, t, u, e, d) {
   if (!["hold", "hug", "scared", "jump", "happy", "shout", "cry"].includes(busy)) yony.userData.right.rotation.set(0, 0, up); lan.visible = busy != "hold"; const a = yony.userData.right.rotation.z; lan.rotation.set(0, 0, -a); lan.position.set(hang * Math.sin(a), -0.5 + hang * Math.cos(a), 0.02);
   lan.children.forEach((q) => { if (q.isLight) q.intensity = 12 + 26 * raise; if (q.isSprite) q.scale.setScalar(2 + 5 * raise); });
   // the light
-  const L = s.lights || "on", from = Array.isArray(s.from[0]) ? lerp(s.from[0], s.from[1], e) : s.from, to = look || (Array.isArray(s.look[0]) ? lerp(s.look[0], s.look[1], e) : s.look);
+  const L = s.lights || "on", from = from0 || Array.isArray(s.from[0]) ? lerp(s.from[0], s.from[1], e) : s.from, to = look || (Array.isArray(s.look[0]) ? lerp(s.look[0], s.look[1], e) : s.look);
   const lit = (i) => (L == "off" ? 0 : L == "going_off" ? (u < 0.5 + (i % 4) * 0.35 ? 1 : 0.02) : L == "going_on" ? (i == 1 ? sm(0.2, 0.35, u) : i == 0 ? sm(0.85, 1.0, u) : sm(1.3 + (i % 5) * 0.1, 1.45 + (i % 5) * 0.1, u)) : v == "window" && i == 1 && does != "stay" ? (u < 0.86 ? 1 : 0.02) : 1);
   const m = s.moon || S.moon || "normal";
   W.light({ t, noon, near, wide: near[1] < -20 || v == "kneel" || v == "step", looksBack: to[2] > from[2], from, look: to, lit, gloom: L == "off" ? 0.35 : 0, moonAt: m == "none" ? null : m == "huge" ? [4, 34, -150, 2.6] : [20 * (seed % 2 ? 1 : -1), 40, -150, 1] });
   W.splash(at[0], at[1], wetU, at[2]);
-  return { shake, look, glow: noon ? 0.2 : 0.36, edge: noon ? 0.4 : 0.6, gray: s.gray || 0 };
+  return { shake, look, from: from0, glow: noon ? 0.2 : 0.36, edge: noon ? 0.4 : 0.6, gray: s.gray || 0 };
 }
 export const render = (gl, sc, cam) => W.render(gl, sc, cam);

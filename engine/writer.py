@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 
-from . import director, gemini
+from . import director, gemini, stories
 from .show import path
 
 BEST = "gemini-flash-latest"
@@ -30,8 +31,8 @@ STYLE = """HOW IT SOUNDS:
 NEVER_COPY = "Never use the plot, names or sentences of Lost Boats or of any story, film, book or channel you know. Everything is new."
 
 
-def _ask(prompt: str, temperature: float, key: str) -> dict:
-    out = gemini.ask(prompt, BEST, temperature)
+def _ask(prompt: str, temperature: float, key: str, light: bool = False) -> dict:
+    out = gemini.ask(prompt, BEST, temperature, light=light)
     if isinstance(out, list):
         out = out[0] if len(out) == 1 and isinstance(out[0], dict) and key in out[0] else {key: out}
     if not isinstance(out, dict) or not out.get(key):
@@ -69,6 +70,55 @@ def problems(lines: list[str], goal: int) -> list[str]:
     return bad
 
 
+def examples(story: dict, seconds: int, n: int = 1) -> str:
+    """Whole stories at the level we want: Lost Boats, and others that were written by hand."""
+    r = random.Random(str(story.get("n")))
+    mine = [s for s in stories.SCRIPTS.values() if s["title"] != story.get("title")]
+    some = r.sample([s for s in mine if s["seconds"] == seconds] or mine, n)
+    return "\n\n".join(["LOST BOATS\n" + "\n".join(MODEL)] + [f"{s['title']}\n" + "\n".join(l["say"] for l in s["lines"]) for s in some])
+
+
+def in_steps(story: dict, seconds: int, done: list[str], what: str, goal: int) -> dict:
+    """When the best model has no free room left, the light one writes: first every step of the story, then a few steps at a time."""
+    n, parts = (9, 3) if seconds < 120 else (16, 4)
+    plan = _ask(f"""{SHOW}
+
+{STYLE}
+
+{what}
+
+{NEVER_COPY}
+Before anything is written, plan it in exactly {n} steps. Every step is one thing we SEE happen, and it happens BECAUSE of the step before. Everything follows from the one strange rule. Nothing comes in that has nothing to do with it.
+1 = the rule, and it already looks strange. 2-3 = how people live with it, one small funny detail each. The giant is seen early and everybody is wrong about it.
+In the middle somebody breaks the rule for a good reason, and the giant comes. Then Yony does one simple thing nobody dared (he never speaks).
+Then the truth: what the giant really wanted. It explains things from the beginning. Then what the town does about it, something warm and a little funny.
+{n} = the last turn, one single picture, it uses a small detail from step 1 to 4 that everybody had forgotten.
+Return JSON: {{"title": "2 to 4 plain words and one emoji", "idea": "one sentence that makes somebody want to watch, without the truth", "people": "the 2 to 4 townspeople: who they are and one odd thing about each", "detail": "the small thing from the beginning that comes back at the end", "steps": ["...", ...]}}""", 0.9, "steps")
+    steps = [_clean(x) for x in plan["steps"]][:n]
+    if len(steps) < n - 2:
+        raise RuntimeError("the plan is not complete")
+    lines: list[str] = []
+    for i in range(parts):
+        now = steps[round(i * len(steps) / parts):round((i + 1) * len(steps) / parts)]
+        out = _ask(f"""{SHOW}
+
+{STYLE}
+
+THIS IS THE LEVEL WE WANT. Look at how short the sentences are, how each line answers the one before, and how the end works:
+{examples(story, seconds, 2)}
+
+NOW ANOTHER STORY. {NEVER_COPY}
+All of its steps: {' / '.join(f'{j + 1}. {x}' for j, x in enumerate(steps))}
+The people: {plan.get('people')}. The detail that comes back at the very end: {plan.get('detail')}.
+{('ALREADY WRITTEN:' + chr(10) + chr(10).join(lines)) if lines else 'You write the beginning. The first line starts with "In this town," and says the rule.'}
+WRITE NOW ONLY THIS{', it goes on right after the last line' if lines else ''}: {' THEN: '.join(now)}
+{goal // parts - 8} to {goal // parts + 14} words, in {6 if seconds < 120 else 9} to {9 if seconds < 120 else 12} lines. Whole little sentences, not lists of pictures. Say who does it. No sentence from above again.
+{'This is the end. The last line is short, and it is the best line of all.' if i == parts - 1 else 'It is not the end yet, nothing is explained too early.'}
+Return JSON: {{"lines": ["...", ...]}}""", 0.85, "lines")
+        lines += [x for x in (_clean(q.get("say") if isinstance(q, dict) else q) for q in out["lines"]) if x and x not in lines]
+    return {"title": plan.get("title"), "idea": plan.get("idea"), "lines": lines}
+
+
 def words(story: dict, seconds: int, done: list[str]) -> dict:
     """Everything the narrator says."""
     goal, many = round((seconds - 3) * WORDS_A_SECOND), 25 if seconds < 120 else 44
@@ -84,8 +134,8 @@ The turn and the twist are the ones above. Fill it with your own details that al
 
 {STYLE}
 
-THIS IS THE LEVEL WE WANT, our own best story, 1:35 long:
-{chr(10).join(MODEL)}
+THIS IS THE LEVEL WE WANT, our own best stories:
+{examples(story, seconds)}
 
 {NEVER_COPY}
 
@@ -94,9 +144,12 @@ THIS IS THE LEVEL WE WANT, our own best story, 1:35 long:
 LENGTH: about {goal} words in {many - 3} to {many + 4} lines. A line is what is said over one or two pictures: one to three short sentences, 5 to 26 words.
 {arc}
 Return JSON: {{"title": "2 to 4 plain words that describe it, and one emoji", "idea": "one sentence that makes somebody want to watch, without giving away the turn", "lines": ["In this town, ...", ...]}}"""
-    best, found = None, {}
+    best, found, light = None, {}, False
     for attempt in range(3):
-        out = _ask(prompt, 1.0 if not attempt else 0.8, "lines")
+        out = _ask(prompt, 1.0 if not attempt else 0.8, "lines") if not light else in_steps(story, seconds, done, what, goal)
+        if not light and gemini.last_was_lite():
+            light = True
+            out = in_steps(story, seconds, done, what, goal)
         lines = [x for x in (_clean(q.get("say") if isinstance(q, dict) else q) for q in out["lines"]) if x]
         bad = problems(lines, goal)
         if best is None or len(bad) < len(best):
@@ -122,7 +175,7 @@ You are the strict editor. Here is a draft for "{story['title']}":
 
 Read it like somebody who knows nothing. Where is it unclear who or what is meant? Which line does not follow from the one before? Which sentence is vague, explains the meaning, or could be in any story? Is the turn a real surprise that was prepared? Is the last line the best one?
 Repair all of it. Keep the story, the order, what is good, and about {goal} words in the same number of lines. The first line starts with "In this town,".
-Return JSON: {{"lines": ["...", ...]}}""", 0.6, "lines")
+Return JSON: {{"lines": ["...", ...]}}""", 0.6, "lines", True)
         lines = [x for x in (_clean(q.get("say") if isinstance(q, dict) else q) for q in out["lines"]) if x]
         if len(problems(lines, goal)) <= len(problems(story["lines"], goal)):
             return story | {"lines": lines}
@@ -181,7 +234,7 @@ Return JSON: {{"place": "...", "sky": "...", "travel": "boat, horse or walk", "g
 "shots": [[shots of line 1], [shots of line 2], ... one list for each of the {len(lines)} lines]}}"""
     out: dict = {}
     for attempt in range(3):
-        out = _ask(prompt, 0.7, "shots")
+        out = _ask(prompt, 0.7, "shots", True)
         got = out["shots"] if isinstance(out["shots"], list) else []
         got = [q if isinstance(q, list) else q.get("shots", [q]) if isinstance(q, dict) else [] for q in got]
         if abs(len(got) - len(lines)) <= 1 and sum(bool(q) for q in got) >= len(lines) - 3:

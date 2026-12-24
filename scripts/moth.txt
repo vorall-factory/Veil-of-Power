@@ -1,0 +1,32 @@
+title: The Moon Moth 🌙
+seconds: 95
+idea: Somebody carries the moon up every night. Tonight, she is late.
+cast: rabbit=rabbit small, owl=owl, farmer=pumpkin, old=candle
+moon: none
+In this town, the moon doesn't rise. Somebody carries it. | giant feel=scary moon=normal
+She's a moth, as wide as the valley, and she has never been late. | body ; face word=never
+Every night, at nine, she lifts the moon over the fields. And at nine, everybody goes to bed. | town moon=normal feel=calm ; window owl:stand word=bed
+Nobody looks up. Why would you? It's only the moon. | people farmer:shake,owl:sleep feel=funny
+But tonight it's nine. And it's dark. | bay rabbit:look_up,owl:stand feel=scary
+Ten o'clock. Still dark. | town lights=off feel=scary
+The horses won't go home. The owl walked into a tree, and she's an owl. | close owl:shake feel=funny
+And the old candle said, this happened once before. That time, it stayed dark for a year. | people old:nod,farmer:scared feel=scary
+Nobody wanted to go and look. | crowd farmer:shake
+So a stranger took his horse, and he went. His name was Yony. | arrive yony:stand ; travel yony:stand word=horse
+He found the moon first. It was lying in the grass. | huge yony:lantern thing=moon
+And next to it, something enormous was breathing. | behind yony:turn sleep feel=scary
+She wasn't sick. She wasn't angry. She was just tired. | face sleep feel=sad ; close yony:stand word=just feel=sad
+Ten thousand nights. And not one person had ever said thank you. | face sad feel=sad
+Yony didn't know what to do. So he put down his lantern, and he tried to lift the moon. | thing yony:hug thing=lantern feel=warm ; huge yony:shout thing=moon word=lift feel=funny
+It didn't move. Of course it didn't. | huge yony:sad thing=moon feel=funny
+Then there was a second pair of hands. It was the rabbit. | people yony:hug,rabbit:hug feel=warm
+Then the farmer. Then the owl. Then the whole town, in their pajamas. | people farmer:hug,owl:hug feel=warm ; crowd owl:shout word=whole feel=happy
+And they carried the moon up the hill, one step at a time. It took all night. They dropped it twice. | travel rabbit:shout feel=happy ; crowd farmer:run word=dropped feel=funny
+If you look closely, you can still see where. | huge owl:point thing=moon rise feel=funny
+And the moth opened one eye, and for the first time in her life, she watched it go up. | face wake feel=warm ; bay rabbit:wave,owl:wave smile word=watched moon=huge feel=warm
+In the morning she was gone. They were scared she would never come back. | gone rabbit:sad,owl:stand time=morning feel=sad
+But at nine, there she was. And every window in town was open. | giant feel=warm time=night moon=normal ; town rabbit:wave word=every feel=happy
+Now they stay up late, just to say it. Thank you. Good night. | crowd rabbit:wave feel=warm
+And Yony? He picked up his lantern and walked on. | close yony:lantern feel=warm
+He didn't notice that it was a little heavier. Something very small was asleep in it. | thing thing=lantern feel=calm
+And it was already glowing. | last sleep thing=moon feel=warm

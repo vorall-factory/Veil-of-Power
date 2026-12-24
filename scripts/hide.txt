@@ -1,0 +1,47 @@
+title: Hide Until Morning 🕯️
+seconds: 170
+idea: When the bell rings, everybody hides. The Seeker counts to a hundred, and then he comes.
+cast: girl=fox small, uncle=bear big, baker=frog, old=stone
+moon: huge
+In this town, when the bell rings, you have until a hundred to hide. | behind girl:scared,uncle:run feel=scary
+Then he comes. | rise feel=scary
+They call him the Seeker. He has green leaves instead of skin, and he starts at the end of the forest. One. Two. Three. | giant ; face speak word=one feel=scary
+You can hear him everywhere. He never skips a number. | town feel=scary ; window baker:stand word=never
+By thirty, the streets are empty. By sixty, the lights are out. | crowd baker:run ; town lights=going_off word=lights feel=scary
+The baker hides in the oven. The uncle hides behind a very small tree. | close baker:scared lights=off feel=funny ; giant uncle:scared absent word=uncle lights=off feel=funny
+Nobody knows what happens when he finds you. Because in eighty years, he has never found anyone. | people girl:think,old:shake lights=off feel=scary
+And that's what makes it so scary. He must be so hungry by now. | face roar lights=off feel=scary
+One night, the bell rang early. | close old:ring lights=on
+Everybody ran. The girl ran too. But she was new at hiding, and all the good places were taken. | crowd uncle:run ; close girl:cry word=taken
+Behind the well was the baker's cousin. Under the bridge, there were nine people, and they were arguing. | people baker:shake,uncle:point lights=off feel=funny
+Ninety-seven, said the forest. Ninety-eight. | behind girl:run lights=off feel=scary
+And the girl stood in the middle of the square, all alone. | above girl:scared lights=off feel=scary ; close girl:scared word=alone lights=off feel=scary
+No. Not alone. | close yony:stand lights=off feel=calm
+There was a stranger on the bench, with a lantern. It was burning. He hadn't even tried to hide. | people yony:lantern,girl:scared lights=off feel=calm
+A hundred. | face stand lights=off feel=scary
+The ground jumped. The trees bent to the side like grass. | step girl:stand,yony:stand lights=off
+And the Seeker stepped into the town. He looked behind the well. He looked under the bridge. He looked straight at nine people, and he said, hm. Nobody here. | giant lights=off ; face look word=bridge lights=off feel=funny ; face shake word=hm lights=off feel=funny
+The girl stopped shaking. She looked at Yony. | close girl:think lights=off feel=funny
+He's bad at this, she whispered. | people girl:shout,yony:stand lights=off feel=funny
+Then the Seeker saw the lantern. | face wake lights=off feel=scary
+He came closer. He bent down, until his face was as big as the sky. | behind yony:lantern,girl:scared lights=off feel=scary
+And he said, are you... hiding? | meet girl:look_up speak lights=off feel=calm
+Yony shook his head. | on_hand yony:shake lights=off feel=calm
+And something wet fell into the square. It was a tear. It filled the fountain. | face cry lights=off feel=sad ; close girl:look_up word=fountain lights=off feel=sad
+Eighty years, said the Seeker. Every night I count. Every night I look everywhere. And nobody ever comes out and says, here I am. | face sad lights=off feel=sad ; body word=nobody lights=off feel=sad
+That's how the game ends, he said. Isn't it? Somebody has to say, here I am. | face speak lights=off feel=sad
+Oh, said the girl. | close girl:sad lights=off feel=sad
+It was a game. It had always been a game. | crowd uncle:look_up lights=off feel=warm
+Eighty years ago, some children asked him to count. Then it got late, and they went home for dinner. And nobody told him. | inside_close feel=sad ; town word=home feel=sad
+The girl put her hands around her mouth, and she shouted so loud that the windows shook. | close girl:shout feel=warm
+Here I am! | lift girl:happy feel=happy
+Nothing moved. Then the oven opened. Here I am, said the baker. | close baker:wave lights=going_on feel=funny
+Here I am. Here we are. All nine of us. | people baker:wave,uncle:wave lights=on feel=happy ; crowd baker:happy word=nine feel=happy
+And the Seeker laughed, and it rained leaves until morning. | giant laugh feel=happy
+Now they play every night. He's still terrible. They cough, so that he can find them. | crowd uncle:dance feel=happy ; close uncle:shout word=cough feel=funny
+But when they'd all been found, the Seeker counted them. And he counted them again. | face nod feel=calm
+There's one missing, he said. There were four children, the first night. I only ever heard three of them go home. | face speak feel=calm ; bay girl:look_up,old:stand word=three feel=scary
+The old stone man by the well opened his eyes. | close old:look_up feel=calm
+He hadn't moved in eighty years. There was moss on his shoulders. He was a very, very good hider. | people old:stand,girl:look_up feel=funny
+And he said, so quietly that nobody was sure... | close old:think feel=warm
+Did I win? | last smile thing=bell feel=warm

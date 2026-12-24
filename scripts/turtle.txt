@@ -1,0 +1,35 @@
+title: On Her Back 🐢
+seconds: 95
+idea: In this town you may never stomp, run or dance. Because the town isn't standing on the ground.
+cast: boy=frog small, baker=mushroom, guard=cactus, granny=candle
+mouth: smile
+In this town, it's forbidden to jump. | behind boy:jump sleep feel=scary
+You can't run. You can't dance. If you drop a plate, you have to catch it. | crowd guard:shake ; people baker:run,guard:point word=drop feel=funny
+Because the town isn't built on the ground. | town feel=scary
+It's built on her. | giant sleep feel=scary ; body word=her
+She came out of the swamp a hundred years ago, she fell asleep, and somebody thought she was an island. | rise sleep feel=scary ; face sleep word=asleep
+By the time they noticed, there was already a bakery. | people baker:nod,granny:stand feel=funny
+So they put down carpets. They took the bells out of the tower. And babies here learn one word first. Shhh. | thing guard:nod thing=bell ; close boy:think word=babies feel=funny
+And it worked, for a hundred years. | town feel=calm
+Until a boy got a drum for his birthday. | close boy:hold thing=drum feel=funny ; thing boy:look_up thing=drum word=drum
+Nobody knows who gave it to him. There was no name on it. | people boy:happy,baker:scared feel=funny
+He only wanted to hit it once. Very softly. | close boy:think thing=drum
+Boom. | close boy:jump thing=drum feel=scary
+And the whole town moved one inch to the left. | town lights=going_off feel=scary ; crowd baker:scared word=left feel=scary
+Then the swamp began to boil, and two yellow eyes opened. | face wake feel=scary
+Run, said the guard. Which is also forbidden. | people guard:shout,baker:run feel=funny
+Everybody hid. Only the boy stood there, with his drum. And next to him, a stranger with a lantern. | window baker:scared ; people boy:hold,yony:stand thing=drum word=only
+Her head came over the roofs. It took a long time. It was a very big head. | behind boy:scared,yony:look_up feel=scary
+She looked at the boy. She looked at the drum. | face look ; meet boy:hold thing=drum word=drum
+And she said, finally. | face speak feel=warm
+I thought you had all moved away. | face sad feel=sad
+A hundred years ago, somebody was dancing up here. It was the nicest thing I ever felt. And then one day it stopped. And it was so quiet. | inside_close feel=warm ; face cry word=stopped feel=sad
+She hadn't been asleep at all. She had been listening. | close yony:look_up feel=sad
+Nobody knew what to say. So Yony pointed at the drum. | people yony:point,boy:hold thing=drum feel=warm
+And the boy hit it. And the baker took one step. And then another one. | close boy:happy thing=drum feel=happy ; crowd baker:dance word=baker feel=happy
+They danced until the chimneys fell off. She laughed so hard that the river changed sides. | giant laugh feel=happy ; crowd boy:dance word=laughed feel=happy
+And in the morning, she stood up. | rise time=morning feel=warm
+Because she hadn't stopped here to sleep. She stopped because they were scared of moving. | travel yony:stand time=morning feel=warm
+Now the town wakes up somewhere else every day. | gone boy:wave,baker:wave time=morning feel=warm
+And the drum? They finally found the name. It was on the inside, in very old letters. | thing yony:lantern thing=drum time=night feel=calm
+It said, for the first one who isn't afraid. Love, the island. | last smile thing=drum feel=warm

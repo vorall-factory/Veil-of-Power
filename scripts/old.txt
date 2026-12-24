@@ -1,0 +1,34 @@
+title: Born Old 🕰️
+seconds: 95
+idea: In this town people are born old, and every birthday makes them younger. Tomorrow, granny turns zero.
+cast: granny=fox small, son=fox, smith=bear, nurse=owl
+mouth: none
+In this town, you're born old. | close granny:wave feel=scary
+You start at eighty, with a bad knee and a lot of opinions. And every birthday, you get one year younger. | people son:nod,smith:stand feel=funny ; thing son:look_up thing=cake word=birthday
+At sixty you get your hair back. At thirty you can lift a horse. At ten, somebody else has to reach the shelf. | close smith:happy feel=funny ; people granny:point,son:hold thing=book word=ten feel=funny
+And when you turn zero, he comes. | rise feel=scary
+He's made of gold, and his heart ticks. | giant ; inside_close word=ticks feel=scary
+He takes your hand, he walks away with you, into the desert. And nobody has ever come back. | giant leave feel=scary ; gone son:sad word=nobody feel=sad
+This is the fox. He's forty. And that's his mother. She's one. | people son:stand,granny:happy feel=funny
+Tomorrow is her birthday. | thing granny:happy thing=cake feel=sad
+He stopped all the clocks in the house. He put a chair in front of the door. He even ate the cake, so there couldn't be a party. | thing son:shake thing=clock ; close son:sad word=cake feel=funny
+But at midnight, the windows began to tick. | town feel=scary ; window son:scared word=tick feel=scary
+The Clock stood outside. And he held out his hand, very gently. | behind son:scared,granny:wave reach feel=scary
+She laughed. She always laughs. She's one. | close granny:happy feel=sad
+No, said the fox. You can't have her. | close son:shout ; face stand word=her feel=sad
+And the giant didn't take her. He just waited. He had time. | face blink feel=calm
+Then somebody opened the door from the outside. It was Yony. He moved the chair, and he pointed at the desert. | arrive yony:stand ; people yony:point,son:shake word=pointed feel=calm
+Come and see. | travel yony:lantern feel=calm
+So the fox carried his mother, and they followed the ticking, all night. | travel son:hug feel=calm ; bay son:stand,granny:look_up stand word=ticking feel=calm
+And behind the last dune, the giant stopped. He opened his chest. And he turned back one small wheel. | inside son:look_up feel=warm ; thing thing=wheel word=wheel feel=warm
+Tick, it said. And then, for the first time in her life, it went the other way. Tock. | face nod feel=warm
+The fox looked down. His mother had a tooth. | close granny:happy feel=funny
+She wasn't one anymore. She was two. | people granny:jump,son:look_up feel=warm
+Because nobody ends here. You only turn around. | body feel=warm
+And there was a second town, behind the dune, with its lights on. | town feel=warm
+Everybody who had ever left was there. Growing up. Getting taller. Doing it all again, but this time from the front. | crowd nurse:wave feel=happy ; people nurse:dance,smith:dance word=taller feel=happy
+His grandfather was there. He was six. He showed him a beetle. | people smith:hold,son:sad thing=egg feel=warm
+In the morning, the fox had to go home. He's only forty. He still has a long way to go. | gone son:wave time=morning feel=sad
+How will I know you, he asked, when I get here? You'll be old. | close son:sad time=morning feel=sad
+And his mother, who was two and couldn't really talk yet, said one word. | close granny:think time=morning feel=warm
+Knee. | last smile thing=clock time=morning feel=warm

@@ -65,7 +65,7 @@ def look(story: dict) -> dict:
     for name, o in (story.get("cast") or {}).items() if isinstance(story.get("cast"), dict) else []:
         name = re.sub(r"[^a-z]", "", str(name).lower())
         if name and name not in ("yony", "giant") and isinstance(o, dict) and len(cast) < 5:
-            cast[name] = {"kind": pick(o.get("kind"), KINDS, r.choice(KINDS)), "small": o.get("size") == "small", "big": o.get("size") == "big"}
+            cast[name] = {"kind": pick(o.get("kind"), KINDS, r.choice(KINDS)), "small": o.get("size") == "small", "big": o.get("size") == "big", "long": bool(re.search(r"girl|mother|granny|grandma|sister|queen|widow|wife|aunt|daughter|lady|she|weaver|nurse", name))}
     while len(cast) < 2:
         kind = r.choice([k for k in KINDS if k not in cast])
         cast[kind] = {"kind": kind, "small": False, "big": False}

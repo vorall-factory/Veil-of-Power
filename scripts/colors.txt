@@ -1,0 +1,45 @@
+title: Colors Cost Extra 🎨
+seconds: 170
+idea: In this town you pay for every color you own. One girl has a red flower, and nobody knows how she paid for it.
+cast: girl=human small, tailor=cat, baker=bear big, moon=moon
+mouth: teeth
+In this town, you have to pay for every color you own. | huge baker:look_up thing=flower feel=scary
+Red is the most expensive. Blue is for rich people. If you're poor, you live in gray. | town gray ; people baker:sad,girl:stand gray word=poor
+The baker sells gray bread. The tailor makes gray coats, in three sizes of gray. | people baker:hold,tailor:nod gray thing=cake feel=funny ; close tailor:think gray word=tailor feel=funny
+And once a year, the Collector comes to check. | rise feel=scary
+He is as tall as a tower, and he is white. Not painted white. Just... empty. | giant ; body word=not
+He looks into every window, and he counts. | face look feel=scary ; window tailor:stand word=counts
+If you own a color you didn't pay for, he takes it. And he takes one more, so you remember. | behind baker:scared,tailor:scared ; close tailor:sad word=remember
+Last year, the tailor kept one yellow button. Now he can't see the sun. | close tailor:look_up gray feel=sad
+So nobody keeps anything. Nobody even talks about colors. It's safer. | crowd baker:shake gray feel=sad
+Except for one girl, at the end of the road. | close girl:hold thing=flower
+She has a red flower. | thing girl:look_up thing=flower feel=warm
+It's not dark gray. It's not almost red. It's so red that people have to look away. | people baker:turn,tailor:turn ; thing girl:stand thing=flower word=red
+Her mother asked, who gave you that? Nobody, said the girl. Did you pay for it? No, said the girl. | people moon:point,girl:shake thing=flower ; close girl:hold thing=flower word=pay
+Then hide it. Please. | close moon:cry feel=sad
+But you can't hide red. That night you could see it from the hills. | town lights=off feel=scary
+And far away, something white turned its head. | bay baker:look_up,tailor:scared stand feel=scary
+He came three weeks early. | step baker:stand,tailor:stand
+People closed their shutters. The baker lay down on the floor and pretended to be bread. | window baker:scared ; close baker:sleep word=baker feel=funny
+Only one person was still outside. He had a hood, and a lantern, and he wasn't from here. | arrive yony:stand ; close yony:stand word=wasn't
+Yony stood next to the girl. He didn't say anything. He never does. | people yony:stand,girl:hold thing=flower
+The Collector bent down. His hand was as big as her house. | behind girl:hold,yony:stand reach thing=flower ; face speak word=his
+You did not pay, he said. | face speak feel=scary
+I know, said the girl. I didn't buy it. I remembered it. | close girl:hold thing=flower feel=warm
+The Collector stopped. | face stand feel=calm
+My grandmother told me about red, she said. She told me every night, until I could see it. And in the morning it was there. | meet girl:hold smile thing=flower feel=warm ; on_hand girl:wave word=morning feel=warm
+He didn't understand. He had never lost a color to a story before. | face shake feel=sad
+So Yony held his lantern up to that big empty face, and the girl asked him a question. | on_hand yony:lantern feel=warm
+What color were you? | close girl:look_up feel=warm
+Nobody had ever asked. He thought about it for a long time. A bird sat down on his head and left again. | face think blink feel=funny ; body word=bird feel=funny
+And then he said, very quietly, green. I think I was green. | face speak feel=sad
+He opened his chest. | inside girl:look_up feel=warm
+Every color he had ever taken was in there. He had never used one. He only wanted to find his own. | inside_close feel=warm ; face cry word=only feel=sad
+He put them down in the square, all of them, and nobody had to pay. | kneel baker:happy,tailor:happy feel=happy
+The tailor found his yellow. He looked up at the sky, and then he had to sit down for a minute. | close tailor:look_up feel=warm ; crowd tailor:happy word=sit feel=happy
+The baker made a blue bread. It was terrible. Everybody had two. | people baker:hold,tailor:dance thing=cake feel=funny
+But at the bottom, when all the colors were gone, there was no green. | many girl:sad thing=jar feel=sad
+Somebody else had remembered it first. | gone girl:sad feel=sad
+So now, every night, a girl sits in the window and tells a giant about grass. | window girl:wave stay feel=warm
+He's not there yet. But this morning, when the sun came up... | gone girl:look_up time=morning feel=warm
+one of his fingers was green. | last girl:look_up stand thing=flower time=morning feel=warm

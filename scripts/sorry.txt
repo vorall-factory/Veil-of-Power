@@ -1,0 +1,45 @@
+title: Paid in Sorry 🪙
+seconds: 170
+idea: There's no money in this town. You pay with the word sorry, and every one of them has to be real.
+cast: baker=bear big, rich=cat, boy=rabbit small, clerk=clock
+mouth: none
+In this town, there is no money. You pay with the word sorry. | thing clerk:nod thing=coin feel=calm
+A bread costs one sorry. A horse costs twelve. And if you want a house, you'd better have done something terrible. | people baker:hold,rich:sad thing=apple ; close clerk:nod word=house feel=funny
+When you say it, it falls out of your mouth, and it's made of gold. | thing rich:look_up thing=coin feel=calm
+But only if you mean it. | close clerk:shake feel=scary
+If you don't, you get a pebble. People here have a lot of pebbles. | many rich:shake thing=stone feel=funny
+The richest man in town is the cat. He has a whole tower of sorrys, and he bought every one of them from somebody poor. | huge rich:happy thing=coin feel=funny ; close rich:stand word=poor feel=scary
+He has never said one himself. He's very proud of that. | close rich:happy feel=funny
+And then there's the baker. He never has any. When somebody can't pay, he says, it's all right. And that's not worth anything. | people baker:nod,boy:hold thing=apple feel=warm ; close baker:sad word=worth feel=sad
+Above the town, there's a mountain. If you look long enough, it has a face. | bay baker:look_up,boy:stand sleep feel=scary
+That's the baker's brother. | giant sleep feel=sad
+They had a fight, twenty years ago. It was about a spoon. | thing baker:sad thing=cup feel=funny
+The big one walked up the hill, and he sat down, and he said, I'll come back when somebody's sorry. | giant leave feel=sad ; face sad word=sorry feel=sad
+And he got cold. And then he got hard. And then there was snow on him. | body sleep feel=sad
+Everybody knows how to wake him. You need one sorry. A real one. Put it in his hand. | people clerk:point,boy:look_up feel=calm ; giant sleep word=hand
+So every winter, the baker saves. And every winter, somebody is hungry. | close baker:sad feel=sad ; people baker:hug,boy:hug word=hungry feel=warm
+But this year, the mountain began to crack. | face sleep feel=scary ; town word=crack feel=scary
+Big stones fell on the road. If he breaks, he said, there's nothing left to wake. | many baker:scared thing=stone feel=scary
+So he went to the cat. I need one, said the baker. Just one. | people baker:sad,rich:shake feel=sad
+And the cat opened his tower. Ten thousand of them, all shiny. He gave him the biggest. | many rich:point thing=coin feel=calm
+The baker carried it up through the snow. He put it into that huge cold hand. | travel baker:hug feel=calm ; on_hand baker:hold thing=coin word=hand feel=calm
+Nothing. | face sleep feel=sad
+He went back for another one. And another one. A hundred. They rang like little bells, and nothing moved. | thing baker:sad thing=coin feel=sad ; body sleep word=nothing feel=sad
+Because they were real. But they were all for somebody else. | close baker:cry feel=sad
+And the baker sat down in his brother's hand and said, then I don't know what to do. | on_hand baker:sad feel=sad
+Yony was sitting there already. He'd been there a while. There was snow on his antlers. | on_hand yony:stand,baker:sad feel=calm
+He didn't have a sorry either. But he held his lantern close to the stone, so that you could read it. Somebody had scratched something there, a long time ago. | close yony:lantern feel=calm ; thing yony:look_up thing=note word=scratched feel=calm
+It was a list. | thing thing=note feel=calm
+The spoon. The thing I said about your bread. That I left. That I waited for you to be first. | face sad feel=sad ; body word=left feel=sad
+The mountain had been saying it for twenty years. But he was so high up that nobody could hear it. | giant sad feel=sad
+The baker read it twice. And then he said it. It wasn't loud. | close baker:cry feel=warm
+I'm sorry too. | on_hand baker:sad feel=warm
+It didn't turn into gold. It didn't fall. It just stayed there, in the cold air, like breath. | bay baker:stand absent feel=warm
+And a very big finger moved. | face wake feel=warm
+The snow came down. The stones came down. And under all of it, there was only a man who needed a coat. | rise feel=warm ; face smile word=man feel=warm
+They walked home together. It took him four steps. He carried his brother in his pocket. | step boy:stand,clerk:stand feel=happy ; kneel baker:wave word=carried feel=happy
+They still have the spoon. They bought a second one. | people baker:hold,boy:happy thing=cup feel=funny
+The cat watched all of it from his tower. | window rich:sad stay feel=sad
+He looked at his gold for a long time. Then he went down to the square, where the poor people live. | close rich:think feel=sad ; arrive rich:stand word=square feel=calm
+He opened his mouth. And something fell out. | people rich:sad,boy:look_up feel=calm
+It was very small. And it wasn't a pebble. | last smile thing=coin feel=warm

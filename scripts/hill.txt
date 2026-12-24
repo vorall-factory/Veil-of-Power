@@ -1,0 +1,44 @@
+title: Hungry Hill ⛰️
+seconds: 170
+idea: Every road in this town goes around one hill, because that hill has teeth.
+cast: miller=frog, girl=fox small, mayor=owl big, driver=human
+In this town, every road goes around the hill. Because the hill has teeth. | giant yony:stand feel=scary ; face word=teeth
+Nobody built it a mouth. It just opened one night, and it stayed open. | rise feel=scary
+First it ate a fence. Then a cart. Then the bridge, and the man on the bridge had to swim home. | thing driver:scared thing=wheel ; behind miller:run word=bridge feel=funny
+The mayor put up a sign. It said, please do not feed the hill. In the morning, the sign was gone too. | people mayor:point,miller:nod thing=note feel=funny ; close mayor:think word=morning feel=funny
+So the town made three rules. Never walk on it. Never look at it for too long. And never, ever roll anything downhill. | crowd mayor:shout ; close mayor:shake word=never
+At night you can hear it. It sounds like somebody chewing a house. | town lights=off feel=scary ; face speak word=chewing feel=scary
+Then, last autumn, the girl lost her wheel. | close girl:cry feel=sad
+It wasn't a special wheel. But her father had made it, before he left with the boats. | thing girl:sad thing=wheel feel=sad
+It rolled down the road, it jumped over a stone, and it rolled straight into that big black mouth. | huge girl:run thing=wheel ; giant girl:shout word=mouth
+She stood there for an hour. The hill didn't move. | bay girl:look_up stand feel=sad
+And the girl said, give it back. | close girl:shout
+The whole town stopped breathing. | crowd miller:scared feel=scary
+The hill closed its mouth. | face stand feel=scary
+Now it's angry, said the miller. Now it will come for all of us. | people miller:scared,mayor:scared feel=scary ; step mayor:stand,miller:stand word=come
+And that was the evening Yony came down the road. | arrive yony:stand
+He didn't go around the hill. Nobody had told him the rules. | people miller:shake,yony:stand feel=funny
+He walked up to the mouth, he lifted his lantern, and he walked in. | travel yony:stand ; behind yony:lantern roar word=lifted
+The mayor took off his hat. He was very good at funerals. | close mayor:sad feel=funny
+Inside, it was warm. And there was no stomach. | inside_close feel=calm
+There was a street. | inside_close feel=warm
+The fence was there, freshly painted. The cart was there. The bridge went over a little river, and somebody had put flowers on it. | inside yony:look_up feel=warm ; thing yony:think thing=flower word=flowers feel=warm
+Everything it ever ate was standing in a row, cleaned, and waiting. | many yony:lantern thing=house feel=warm
+Yony put his hand on the wall, and he felt it. The hill was shaking. | close yony:look_up feel=calm ; body word=shaking
+Hills don't shake because they're angry. | face sad feel=sad
+He climbed up to the top, and he looked at the other side. The side nobody in town had ever seen. | meet yony:lantern sad feel=calm
+And over there, the whole mountain was coming down. | many yony:scared thing=stone feel=scary
+Rocks as big as houses. Every night, a few more. All of them rolling to the town. | huge yony:look_up thing=stone rise feel=scary ; town word=town feel=scary
+And every night, the hill caught them. With the only thing it had. | face roar feel=scary
+It wasn't chewing houses. It was chewing the mountain. | body feel=sad ; face shake word=mountain feel=sad
+The fence and the cart just happened to be in the way. So it kept them safe. It didn't know who to ask. | inside_close feel=warm ; close yony:sad word=ask feel=sad
+Yony ran back, and he rang the bell, and he pointed. And for the first time, they all walked up the hill. | people yony:point,miller:ring ; crowd mayor:look_up word=walked feel=warm
+They saw it. Nobody said anything for a while. | bay mayor:look_up,miller:look_up,girl:look_up stand feel=sad
+Then the miller said, we need a wall. And the mayor said, I was about to say that. | people miller:nod,mayor:shout feel=funny
+It took the whole winter. When the last stone was in, the hill closed its mouth, slowly, like somebody who can finally sleep. | crowd miller:dance feel=happy ; face sleep word=slowly feel=warm
+But first, it gave everything back. | kneel miller:happy,mayor:wave feel=happy
+The fence. The cart. The sign. And one wheel. | many miller:happy thing=wheel feel=warm ; close girl:hold word=wheel thing=wheel feel=warm
+Now the roads go right over the hill, and the girl sits on top every evening. | town girl:wave feel=warm
+She thinks it likes the company. | meet girl:wave smile feel=warm
+There's only one thing nobody can explain. Her wheel came back with a letter tied to it. | thing girl:think thing=letter feel=calm
+It's from her father. And it's dated tomorrow. | last smile thing=wheel feel=calm

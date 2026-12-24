@@ -60,10 +60,26 @@ def finished(day, place):
 def test_a_day_is_written_one_story_each(pretend):
     bot.plan()
     assert STARTED == [("261225", p) for p in (1, 2, 3)], "3 at a time"
-    assert [n for n, _ in pretend] == list(range(2, 11)), "the first is Lost Boats, made by hand"
-    assert sorted(s for _, s in pretend + [(1, json.loads(FILES["story_261225_01.json"])["seconds"])]) == [95] * 5 + [170] * 5
+    told = json.loads(FILES["told.json"])
+    assert len({t["story"] for t in told}) == 10 and 0 in [t["story"] for t in told]
+    for t in told:                                          # a story that is already written goes where its length fits
+        one = json.loads(FILES[f"story_261225_{t['place']:02d}.json"])
+        assert one["seconds"] == bot.short_lengths(dt.date(2026, 12, 25))[t["place"] - 1]
+    before = len(pretend)
     bot.plan()
-    assert len(pretend) == 9, "nothing is written twice"
+    assert len(pretend) == before, "nothing is written twice"
+
+
+def test_every_written_story_fits_the_studio():
+    for title, s in stories.SCRIPTS.items():
+        assert any(x["title"] == title for x in stories.STORIES), title
+        assert s["seconds"] in (95, 170) and s["lines"][0]["say"].startswith("In this town,"), title
+        assert "yony" in " ".join(l["say"] for l in s["lines"]).lower(), title
+        for l in s["lines"]:
+            for q in l["shots"]:
+                assert q["view"] in director.VIEWS and q.get("does", "stand") in director.GIANT + ("rise", "stay"), (title, q)
+                assert all(w.split(":")[0] in (*s["cast"], "yony") and w.split(":")[1] in director.DOES for w in q.get("who", [])), (title, q)
+                assert q.get("thing", "cup") in director.THINGS and q.get("feel", "calm") in director.FEELS, (title, q)
 
 
 def test_nothing_happens_while_posting_is_off(monkeypatch):
@@ -77,7 +93,7 @@ def test_posts_once_and_on_time():
     finished("261225", 5)
     finished("261225", 5)
     assert len(POSTED) == 1 and POSTED[0]["at"].astimezone(bot.NY) == dt.datetime(2026, 12, 25, 16, 0, tzinfo=bot.NY)
-    assert POSTED[0]["title"] == stories.number(4)["title"]
+    assert POSTED[0]["title"] == json.loads(FILES["story_261225_05.json"])["title"]
 
 
 def test_youtube_is_full_and_the_video_waits():
@@ -94,7 +110,8 @@ def test_youtube_is_full_and_the_video_waits():
 def test_gemini_is_out_of_room(monkeypatch):
     def no(*a, **k): raise RuntimeError("Gemini did not answer")
     monkeypatch.setattr(writer, "write", no)
-    assert bot.plan() == 0 and STARTED == [("261225", 1)], "Lost Boats needs no writing, the rest is tried again later"
+    monkeypatch.setattr(stories, "finished", lambda s: None)
+    assert bot.plan() == 0 and not STARTED, "it stops quietly and the next run tries again"
 
 
 def test_after_the_list_come_its_own():

@@ -222,6 +222,7 @@ export const folk = (p, x, z, o = {}) => {
   if (o.kind == "mushroom") { const c = M(o.hair || 0xe0203a, { roughness: 0.6 }); box(h, 0.98, 0.24, 0.94, 0, 0.5, 0, c, 0.12); box(h, 0.66, 0.2, 0.62, 0, 0.66, 0, c, 0.1); for (let i = 0; i < 6; i++) box(h, 0.13, 0.05, 0.13, Math.cos(i * 1.05) * 0.36, 0.62, Math.sin(i * 1.05) * 0.34, 0xffffff, 0.02); }
   else if (o.kind == "candle") box(h, 0.1, 0.22, 0.1, 0, 0.6, 0, glow(0xffa01a, 3), 0.04), halo(h, 0, 0.62, 0.05, 1.5, 0xffa030, 0.8);
   else if (o.hair) box(h, 0.5, 0.2, 0.46, 0, 0.44, -0.02, o.hair, 0.07), box(h, 0.5, 0.36, 0.12, 0, 0.3, -0.2, o.hair, 0.05);
+  if (o.long && o.kind == "human") { box(h, 0.5, 0.62, 0.14, 0, 0.08, -0.22, o.hair, 0.06); for (const s of [-1, 1]) box(h, 0.1, 0.56, 0.3, s * 0.25, 0.14, -0.08, o.hair, 0.04), box(h, 0.12, 0.1, 0.1, s * 0.25, 0.42, 0.1, 0xff4a8a, 0.03); }
   if (o.hat) box(h, 0.72, 0.05, 0.68, 0, 0.45, 0, o.hat, 0.02), box(h, 0.42, 0.22, 0.4, 0, 0.56, 0, o.hat, 0.06);
   return f;
 };

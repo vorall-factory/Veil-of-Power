@@ -1,0 +1,32 @@
+title: The Eighth Chair 🪑
+seconds: 95
+idea: Every table in this town has one chair too many. You never sit in it.
+cast: mother=owl, father=fox, new=rabbit small, neighbor=pumpkin
+In this town, every table has one chair too many. | thing new:look_up thing=chair feel=scary
+If there are four of you, there are five chairs. If you live alone, you have two. | people mother:nod,father:nod ; close neighbor:sad word=alone feel=funny
+And you never, ever sit in the empty one. | close mother:shake feel=scary
+You put a plate in front of it. You say good evening to it. And you don't ask. | thing mother:wave thing=table feel=calm ; close father:shake word=ask feel=scary
+Then a new family moved in, with a little rabbit. | arrive new:happy
+She was hungry. She sat down. | huge new:stand thing=chair feel=funny ; crowd mother:shout word=down feel=scary
+Every candle in the town went out. | town lights=going_off feel=scary
+And behind the forest, something stood up. | rise lights=off feel=scary
+He had a hood as big as a church, and he walked very slowly, like somebody who knows the way. | giant lights=off feel=scary ; step mother:stand,father:stand word=walked lights=off
+He looked in at the first house. All the chairs were there. | window mother:scared lights=off ; face look word=chairs lights=off feel=scary
+He looked in at the second house. | behind neighbor:scared,father:scared look lights=off feel=scary
+And then he came to the rabbit's window. | behind new:scared lights=off feel=scary
+You're in my chair, he said. | face speak lights=off feel=scary
+Nobody in this town had ever heard his voice. It wasn't scary. It was a bit shy. | close new:think lights=off feel=funny
+Yony was there too. He'd been standing by the stove the whole time. Nobody had let him in. | people yony:stand,mother:turn lights=on feel=funny
+He gave the giant a piece of paper. It was very old, and it had been in the grass outside the town for years. | on_hand yony:hold thing=note feel=calm ; meet yony:hold thing=note word=years feel=sad
+It was an invitation. Dinner, it said. Seven o'clock. There's a chair for you. | thing yony:stand thing=letter feel=warm
+A hundred years ago, somebody had been kind to him. They set the table, and they waited. | inside_close feel=warm ; thing thing=table word=table feel=warm
+And he came. But he saw how small the door was. And he was too embarrassed to say it. | face sad feel=sad
+So he went home. And they never knew why. | giant leave feel=sad
+They kept the chair. Then their children kept it. And after a while, everybody had forgotten that it was for a friend. | many mother:sad thing=chair feel=sad ; close mother:cry word=friend feel=sad
+The rabbit got up. She pushed the chair. It scraped all the way across the floor, and out of the door. | close new:shout ; crowd father:stand word=out feel=warm
+Then the mother took the table. | people mother:hug,father:hug feel=funny
+That night the whole town ate outside. The giant had forty bowls of soup, and he said thank you forty times. | crowd neighbor:happy feel=happy ; giant smile word=forty feel=happy
+He still doesn't fit on the chair. He holds it in his hand. He says it's perfect. | meet new:happy smile feel=warm
+They don't have an empty chair anymore. | kneel new:wave,mother:wave feel=warm
+But this morning, the rabbit counted the tables, just to be sure. And every one of them had one chair too many. | many new:point thing=chair time=morning feel=calm
+Somebody else is coming. | last absent thing=chair feel=scary time=night

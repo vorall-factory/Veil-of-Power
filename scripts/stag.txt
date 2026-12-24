@@ -1,0 +1,46 @@
+title: The Lantern Stag 🦌
+seconds: 170
+idea: The stag carries every light of the town in his antlers. If you lie, yours goes out.
+cast: boy=cat small, smith=bear big, widow=owl, judge=clock
+mouth: none
+In this town, if you tell a lie, your light goes out. | giant feel=scary ; close boy:scared word=lie
+Not the light in your house. The one he carries for you. | face feel=scary ; body word=carries
+He's a stag, as tall as the mountains, and there's a lantern in his antlers for every person who lives here. | giant ; face look word=lantern
+When you're born, there's one more. And at night, you can stand at the lake and look for yours. | bay boy:look_up,smith:look_up stand feel=calm ; close boy:point word=yours feel=warm
+It's very useful. Nobody steals. Nobody cheats. The shops don't even have doors. | people smith:nod,widow:wave feel=funny
+But if you lie, even a little one, everybody can see it. | town feel=scary ; close judge:point word=everybody
+The smith once said he liked his wife's soup. He sat in the dark for a week. | close smith:sad lights=off feel=funny
+So people here learned to be careful. They don't lie. They just stop talking. | people smith:think,widow:shake lights=on feel=funny ; crowd smith:stand word=stop feel=sad
+And then came the winter when the lake began to groan. | rise sleep feel=scary
+Every night it was louder. Something under the ice, something big. | bay boy:look_up,smith:stand feel=scary
+Nobody spoke about it. But they put their beds against the doors. They walked home a little faster. | window widow:scared ; crowd smith:run word=faster feel=scary
+And one evening, the judge called everybody to the shore, and he asked them. Are you afraid? | people judge:shout,smith:stand,widow:stand ; close judge:think word=afraid
+The smith said, me? No. | close smith:shake feel=funny
+The widow said, of course not. | close widow:shake feel=funny
+And one after another, all of them said it. No. Not me. Not at all. | crowd widow:shake ; people judge:shake,boy:stand word=all
+And in one second, every light in the antlers went out. | giant sleep lights=going_off feel=scary
+It had never been that dark. You couldn't see your own hands. | town lights=off feel=scary
+And you could hear the ice break. | behind smith:scared,widow:scared absent lights=off feel=scary
+Then, a long way down the shore, there was one light. | travel yony:lantern lights=off feel=calm
+It was a stranger, in a small boat. His name was Yony, and he had his own lantern. | close yony:lantern lights=off feel=calm
+He rowed out to the stag. Up close you could see it. The big animal was trembling. | travel yony:stand lights=off ; behind yony:look_up sad word=trembling lights=off feel=sad
+He couldn't see either. He had been carrying their lights for so long that he'd never needed eyes. | face sleep lights=off feel=sad
+So Yony held up his lantern and waited. | on_hand yony:lantern lights=off feel=calm
+On the shore, nobody moved. Everybody knew what to do. Nobody wanted to be the first. | crowd smith:stand lights=off feel=sad
+And then a boy, the smallest one, said it. | close boy:stand lights=off feel=calm
+I'm afraid. | close boy:cry lights=off feel=sad
+He said it so quietly that only his mother heard. | people widow:hug,boy:hug lights=off feel=warm
+But high up in the dark, there was a click. And one little light came on. | body lights=off feel=warm ; close boy:look_up word=little lights=off feel=warm
+I'm afraid too, said the widow. I've been afraid since October. | close widow:stand lights=off feel=warm
+And the smith, who could bend iron with his hands, said, I sleep under my bed. | close smith:sad lights=off feel=funny
+Click. Click. Click. | town lights=going_on feel=warm
+They came on all at once, like somebody had spilled the stars. | giant lights=on feel=warm ; crowd boy:happy word=stars feel=happy
+And now there was enough light to see what was in the lake. | bay boy:look_up,smith:look_up,widow:look_up stand feel=scary
+It was a calf. | rise feel=warm
+A small one. Only as big as the church. It had fallen through the ice, and it had been crying for its father for nine nights. | huge yony:lantern thing=stone rise feel=sad ; face cry word=crying feel=sad
+And everybody had heard it. And nobody had said so. | crowd smith:sad feel=sad
+The whole town pulled. The stag bent down so low that his lanterns touched the water. | crowd smith:shout feel=warm ; kneel boy:happy word=bent feel=warm
+Now there are two of them, out there on the lake. | giant smile feel=warm
+The little one doesn't have antlers yet. It only carries one light. | face smile feel=warm
+It isn't the boy's. It isn't anybody's from this town. | close boy:think feel=calm
+It's orange. And when somebody far away is afraid and doesn't say it... it blinks. | thing boy:look_up thing=lantern feel=calm ; last blink thing=lantern word=blinks feel=warm

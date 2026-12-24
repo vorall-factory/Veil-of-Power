@@ -86,15 +86,13 @@ def working() -> list[str]:
 
 def write_story(memory: Memory, day: str, place: int, seconds: int) -> None:
     """The next story of the list, or one of its own after the list."""
-    told, k = memory.read("told.json") or [], memory.read("next.json") or 0
+    told = memory.read("told.json") or []
+    k = stories.next_one([t["story"] for t in told], seconds)
     one = stories.number(k)
-    if one.get("hand"):
-        story = one | {"idea": "Every boat that ever sank here came back. All together, as one giant."}
-    else:
-        story = writer.write(one, seconds, [f"{t['title']}: {t.get('idea', '')}" for t in told]) | {"n": k + 1}
+    story = stories.finished(one) or writer.write(one, seconds, [f"{t['title']}: {t.get('idea', '')}" for t in told])
+    story = story | {"n": k + 1}
     memory.write(f"story_{day}_{place:02d}.json", story | {"day": day, "place": place, "seconds": seconds} | ({"town": one["place"]} if "place" in one else {}))
-    memory.write("told.json", (told + [{"title": story["title"], "idea": story.get("idea", ""), "day": day, "place": place, "story": k}])[-600:])
-    memory.write("next.json", k + 1)
+    memory.write("told.json", (told + [{"title": story["title"], "idea": story.get("idea", ""), "day": day, "place": place, "story": k}])[-2000:])
     print(f"[bot] story {k + 1} is written: {story['title']}", flush=True)
 
 
@@ -256,7 +254,7 @@ def finish(day: str, place: int) -> int:
 def sample(n: int, seconds: int) -> int:
     """Story n of the list (after the list: its own idea) as a Short to watch in Drive. It is never posted."""
     one = stories.number(n - 1)
-    story = (one if one.get("hand") else writer.write(one, seconds, [])) | {"sample": True, "n": n, "seconds": seconds}
+    story = {"seconds": seconds} | (stories.finished(one) or writer.write(one, seconds, [])) | {"sample": True, "n": n}
     save_story(story, "sample_1")
     print("[sample] " + json.dumps(story, ensure_ascii=False))
     return 0
