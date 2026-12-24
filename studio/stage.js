@@ -133,7 +133,7 @@ export function pose(s, t, u, e, d) {
   if (v == "face") { there(); near = [0, -34]; g.nod = mix(0.35, 0.1, sm(0, 1.1, u)); }
   if (v == "step") { there(); g.z = mix(-46, -37, sm(0.2, 1.15, u)); g.y = 0.9 * Math.sin(PI * clamp((u - 0.2) / 0.95)); shake = Math.max(0, 1 - Math.abs(u - 1.25) * 1.7); (who.length ? who : [["yony", "stand"]]).forEach(([n, w], i) => { const o = person(n, [-0.45, 0.95, 0.25][i], D, 1.6 - 0.5 * i, PI, w, i); o.position.y += 0.22 * Math.max(0, Math.sin(PI * clamp((u - 1.15) / 0.35))); }); }
   if (v == "behind") { there(); g.z = -31; g.nod = 0.35; near = [0, -3]; (who.length ? who : [["yony", ""]]).forEach(([n, w], i, l) => person(n, l.length == 1 ? 0.1 : [-0.62, 0.62, 0][i], D, -2.2 + (i == 2 ? 0.9 : 0), 0.15 - 0.2 * i, w, i)); }
-  if (v == "poster") { there(); g.z = -19; g.y = -2.2 - (F[1] > 14 ? 1.5 : 0); g.nod = ["beast", "serpent"].includes(S.giant?.body) ? 0.1 : 0.42; near = [0, -6]; g.L = [-5.4, 9.5, 8]; g.R = [5.4, 9.5, 8]; g.curl = 0.8; person(hero, 0.1, D, cast[hero].scale.x < 1 ? 0.25 : -0.75, 0.08, doing); }
+  if (v == "poster") { there(); g.z = -19; g.y = -2.2 - (F[1] > 14 ? 1.5 : 0);  near = [0, -6]; g.L = [-5.4, 9.5, 8]; g.R = [5.4, 9.5, 8]; g.curl = 0.8; person(hero, 0.1, D, cast[hero].scale.x < 1 ? 0.25 : -0.75, 0.08, doing); }
   if (v == "people" || v == "close") { const l = (who.length ? who : [["yony", ""]]).slice(0, v == "close" ? 1 : 3); const one = cast[l[0][0]].scale.x; if (v == "close" && one != 1) { const y = D + 1.25 * one, f = lerp(s.from[0], s.from[1], e); look = [0.02, y, -2.6]; from0 = [f[0], y + 0.15, -2.6 + (f[2] + 2.6) * (one < 1 ? 0.8 : 1.15)]; } const hug = l.length == 2 && l.some(([, w]) => w == "hug" || w == "hold"); if (l.length == 3) look = [0, 1.95, -2.2]; if (l.length == 1 && v == "people") look = [0.05, 1.95, -2.5]; l.forEach(([n, w], i) => person(n, l.length == 1 ? 0.05 : l.length == 2 ? [0.6, -0.5][i] : [0.95, -0.95, 0][i], D, -2.5 + (i == 2 ? 0.5 : 0), l.length == 2 && hug ? PI + [0.75, -0.75][i] : PI - s.side * 0.08 + (l.length > 1 ? [0.3, -0.3, 0][i] : 0), w, i)); }
   if (v == "arrive") { const o = person(hero, 0, D, mix(5.4, 0.3, clamp(u / d)), PI, doing); o.position.y += 0.05 * Math.abs(Math.sin(u * 6)); near = [0, 0]; }
   if (v == "travel") {
@@ -156,6 +156,7 @@ export function pose(s, t, u, e, d) {
   if (v == "little") { there(); g.z = -11.5; g.size = 0.19; g.y = wet ? 0 : 0.7; near = [0, -8]; g.soft = 1; if (does == "rise") g.y = mix(-4.5, wet ? 0 : 0.7, p); who.forEach(([n, w], i) => person(n, [-0.6, 0.65, 0][i], D, [-6.4, -6.1, -5.0][i], PI + [0.15, -0.15, 0][i], w, i)); }
   g.lamps = v == "little" ? (i) => +(i == 3) : s.lights == "off" ? 0 : s.lights == "going_off" ? (i) => (u < 0.4 + (i % 4) * 0.3 ? 1 : 0) : s.lights == "going_on" ? (i) => sm(0.3 + i * 0.12, 0.4 + i * 0.12, u) : 1;
   mood();
+  if (v == "poster") g.nod = ["beast", "serpent"].includes(S.giant?.body) ? 0.72 : 0.42;
   Q.pose(g);
   inThings.forEach((f, i) => { f.position.y = f.userData.at + 0.05 * Math.abs(Math.sin(t * 3 + i)); if (f.userData.right) { f.userData.right.rotation.set(0, 0, i % 2 ? 2.7 + 0.3 * Math.sin(t * 7 + i) : 0.5); f.userData.left.rotation.set(0, 0, i % 2 ? -0.4 : -2.7 - 0.3 * Math.sin(t * 6 + i)); } });
   // Yony's lantern
