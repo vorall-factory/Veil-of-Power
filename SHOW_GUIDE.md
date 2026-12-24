@@ -11,3 +11,4 @@
 - The narrator is the same voice as in Corie's Magic and Cliff's Gang. It is never changed.
 - The narrator's voice is raised over the sea, the music and the other sounds. The other sounds are not turned down for it.
 - "Lost Boats" is the model: he said it is the best video we ever made, and every YONY video is made like it: a new town, a new giant, a truth that changes everything, one more turn in the last line.
+- The thumbnail is the WEIRDEST character on the screen in that story, one big face, no words (in YONY that is the giant). Not picked for being scary or funny. (Jimmy, Dec 24, 2026)

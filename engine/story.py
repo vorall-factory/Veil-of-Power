@@ -74,23 +74,19 @@ def main() -> None:
 
 
 def thumb(story: dict, give: dict, tag: str) -> None:
-    """OWNER RULE: the thumbnail is scary or silly, whatever fits the story better. One big face, one giant, no words."""
+    """OWNER RULE: the thumbnail is the weirdest character on the screen, one big face, no words. In every town that is the giant, and it is another one each time."""
     try:
         if story.get("hand"):
             world = director.look(story | {"cast": {"frog": {"kind": "frog"}, "fox": {"kind": "fox"}}, "giant": story["giant"]})
-            world["giant"]["boats"], ask = True, {"style": "scary", "who": "frog", "does": "scared", "giant": "roar"}
+            world["giant"]["boats"] = True
         else:
-            world, ask = give["STORY"], story.get("thumb") if isinstance(story.get("thumb"), dict) else {}
-        style = director.pick(ask.get("style"), ("scary", "silly"), "scary")
-        who = director.pick(ask.get("who"), (*world["cast"], "yony"), next(iter(world["cast"])))
-        does = director.pick(ask.get("does"), ("scared", "shout", "happy", "cry", "sad", "dance", "hold", "sleep"), "scared" if style == "scary" else "happy")
-        giant = director.pick(ask.get("giant"), director.GIANT, "roar" if style == "scary" else "laugh")
-        one = {"on": 0, "view": "poster", "who": [f"{who}:{does}"], "does": giant, "feel": "scary" if style == "scary" else "funny", "thing": world["thing"], "time": "night", "lights": "on"}
+            world = give["STORY"]
+        one = {"on": 0, "view": "weird", "who": [], "does": "stand", "feel": "big", "thing": world["thing"], "time": "night", "lights": "on"}
         line = [{"who": "teller", "text": "x", "start": 0.2, "end": 2.6, "words": [["x", 0.2]]}]
         with film.camera("auto", line, "short", {"LENGTH": 3, "QUIET": 1, "STORY": world | {"shots": [one]}}) as shoot:
             with open(out(f"{tag}_thumb.jpg"), "wb") as f:
                 f.write(shoot(1.7))
-        print(f"[story] thumbnail: {style}, {who} {does}, the giant: {giant}", flush=True)
+        print(f"[story] thumbnail: the giant ({world['giant']['body']})", flush=True)
     except Exception as e:                                      # a thumbnail never stops the video
         print(f"[story] no thumbnail this time: {str(e)[:300]}", flush=True)
 

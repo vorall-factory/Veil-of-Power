@@ -1,0 +1,28 @@
+name: New thumbnails for a day
+
+# Only when the rule for thumbnails changes: draws them again for the Shorts of a day that are not public yet.
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: "The day, YYMMDD", required: true}
+
+concurrency: {group: bot, cancel-in-progress: false}
+
+jobs:
+  rethumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUNBUFFERED: "1"
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm}
+      - run: pip install -q -r requirements.txt && npm ci --omit=dev && python -m playwright install chromium-headless-shell
+      - run: python -m engine.bot rethumb ${{ inputs.day }}

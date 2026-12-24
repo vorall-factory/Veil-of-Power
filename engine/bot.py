@@ -4,6 +4,7 @@ python -m engine.bot plan                    # writes the missing stories of the
 python -m engine.bot fetch 261225 3          # gets one written story ready for the studio (GitHub does this first)
 python -m engine.bot finish 261225 3         # checks the finished video, then posts it (or only saves it in Drive, while posting is off)
 python -m engine.bot sample 5 95             # story 5 of the list as a Short of 95 seconds, to watch in Drive, never posted
+python -m engine.bot rethumb 261225          # new thumbnails for a day that is already made
 python -m engine.bot watch                   # is everything on time? emails the owner only if not
 
 A Short's name is its day (YYMMDD) and its place in the day (1 to 10). One Short = one whole story. Everything the bot remembers is
@@ -260,6 +261,28 @@ def sample(n: int, seconds: int) -> int:
     return 0
 
 
+def rethumb(day: str) -> int:
+    """The rule for thumbnails changed: every Short of this day that is not public yet gets its picture again, plan() puts it on YouTube."""
+    from . import director, story as maker
+    memory = Memory()
+    for place in range(1, CONFIG["short"]["a_day"] + 1):
+        done, one = memory.read(f"done_{day}_{place:02d}.json"), memory.read(f"story_{day}_{place:02d}.json")
+        if not done or not one or dt.datetime.fromisoformat(done["at"]) < now():
+            continue
+        name = f"thumb_{day}_{place:02d}.jpg"
+        maker.thumb(one, {} if one.get("hand") else {"STORY": director.look(one)}, "again")
+        if os.path.exists(out("again_thumb.jpg")):
+            for f in memory.drive.list_files(memory.folder):
+                if f["name"] == name:
+                    memory.drive.delete(f["id"])
+            memory.drive.upload_file(memory.folder, out("again_thumb.jpg"), name, "image/jpeg")
+            memory.names.add(name)
+            os.remove(out("again_thumb.jpg"))
+            memory.write(f"done_{day}_{place:02d}.json", {k: v for k, v in done.items() if not k.startswith("thumb")})
+            thumbnail(memory, day, place)
+    return 0
+
+
 def watch() -> int:
     """Are the next Shorts ready? The owner gets an email only when something is wrong."""
     if not CONFIG["posting"]["active"]:
@@ -282,5 +305,5 @@ def watch() -> int:
 
 if __name__ == "__main__":
     what, *more = sys.argv[1:]
-    raise SystemExit({"plan": plan, "watch": watch, "fetch": lambda: fetch(more[0], int(more[1])), "finish": lambda: finish(more[0], int(more[1])),
+    raise SystemExit({"plan": plan, "watch": watch, "rethumb": lambda: rethumb(more[0]), "fetch": lambda: fetch(more[0], int(more[1])), "finish": lambda: finish(more[0], int(more[1])),
                       "sample": lambda: sample(int(more[0]), int(more[1]))}[what]())
