@@ -16,7 +16,7 @@ SHOW = """YOU WRITE FOR "YONY": short, mysterious, beautiful stories on YouTube 
 - Each town has ONE strange rule that everybody there finds normal. Something enormous is out there. Everybody is afraid of it.
 - Then somebody finds out what it really is, or what it really wants, and it changes everything we thought. That turn is the heart of the story.
 - And the last line gives one more turn, quiet and big, that makes people watch again.
-- YONY is a silent stranger with a hood, two bright eyes, a grin, twig antlers and a lantern. Nobody knows what he is. He comes when things get strange. He never speaks, he only does something nobody else dared. He may come late in the story.
+- YONY is a silent stranger with a violet hood, an orange scarf, two bright eyes, a grin, twig antlers and a lantern. Nobody knows what he is. He comes when things get strange. He never speaks, he only does something nobody else dared. He may come late in the story. (The joke that he is always smiling was already told: never again.)
 - The people of the towns are foxes, owls, frogs, candles, mushrooms, humans, moons: nobody finds that strange.
 - No school. Boats, horses, fields, hills, forests, weather, lights."""
 STYLE = """HOW IT SOUNDS:
