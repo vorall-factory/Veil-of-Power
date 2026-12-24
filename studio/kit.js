@@ -1,7 +1,8 @@
 // What the towns of YONY are built from: wood, water, trees, boats, horses, houses, lanterns, people. OWNER RULE: deep colors, never pale.
 import { T, sc, M, rb, at, cv, rnd } from "./core.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 export const G = (p, x = 0, y = 0, z = 0) => at(new T.Group(), x, y, z, p);
-export const box = (p, w, h, d, x, y, z, m, r = 0.02) => at(rb(w, h, d, r, m.isMaterial ? m : M(m, { roughness: 0.75 }), 2), x, y, z, p);
+export const box = (p, w, h, d, x, y, z, m, r = 0.02) => at(rb(w, h, d, r, m.isMaterial ? m : keep("p" + m, () => M(m, { roughness: 0.75 })), 2), x, y, z, p);
 export const glow = (c, k = 3) => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: 0.4 });
 const grain = (dark, light) => cv(256, 512, (g) => {
   g.fillStyle = light;
@@ -13,7 +14,7 @@ const grain = (dark, light) => cv(256, 512, (g) => {
     g.beginPath();
     const x = rnd(i * 7) * 256;
     g.moveTo(x, 0);
-    for (let y = 0; y <= 512; y += 32) g.lineTo(x + 5 * Math.sin(y * 0.013 + i), y);
+    for (let y = 0; y <= 512; y += 32) g.lineTo(x + 5 * Math.sin(y * 0.02 + x * 0.03), y);
     g.stroke();
   }
 });
@@ -26,9 +27,10 @@ const spots = (base, dots, n = 500) => cv(256, 256, (g) => {
     g.fillRect(rnd(i) * 256, rnd(i * 5) * 256, 3 + 14 * rnd(i * 3), 3 + 8 * rnd(i * 9));
   }
 });
-export const wood = (c = 0x8a4b22) => M(c, { map: grain("#2a1206", "#ffffff"), roughness: 0.85 });
-export const stone = (c = 0x6a6f8c) => M(c, { map: spots("#ffffff", ["#777", "#bbb", "#444"]), roughness: 0.95 });
-export const moss = (c = 0x2f8f3a) => M(c, { map: spots("#ffffff", ["#8a8", "#565", "#dfd"], 700), roughness: 1 });
+const kept = {}, keep = (k, f) => (kept[k] ||= f());
+export const wood = (c = 0x8a4b22) => keep("w" + c, () => M(c, { map: keep("wood", () => grain("#2a1206", "#ffffff")), roughness: 0.85 }));
+export const stone = (c = 0x6a6f8c) => keep("s" + c, () => M(c, { map: keep("stone", () => spots("#ffffff", ["#777", "#bbb", "#444"])), roughness: 0.95 }));
+export const moss = (c = 0x2f8f3a) => keep("m" + c, () => M(c, { map: keep("moss", () => spots("#ffffff", ["#8a8", "#565", "#dfd"], 700)), roughness: 1 }));
 // a soft round light that is added to the picture
 const haloMap = cv(256, 256, (g) => {
   const q = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -88,7 +90,7 @@ export const boat = (p, x, z, turn = 0, c = 0x8a3d1c, k = 1) => {
 export const lantern = (p, x, y, z, c = 0xffa030, k = 1, light = 0) => {
   const l = G(p, x, y, z);
   l.scale.setScalar(k);
-  box(l, 0.2, 0.26, 0.2, 0, 0, 0, glow(c, 2.6), 0.04).castShadow = false;
+  box(l, 0.2, 0.26, 0.2, 0, 0, 0, glow(c, 1.5), 0.04).castShadow = false;
   for (const a of [-1, 1]) for (const b of [-1, 1]) box(l, 0.03, 0.3, 0.03, a * 0.11, 0, b * 0.11, 0x1a0d08);
   box(l, 0.28, 0.05, 0.28, 0, 0.17, 0, 0x1a0d08);
   box(l, 0.28, 0.05, 0.28, 0, -0.16, 0, 0x1a0d08);
@@ -168,7 +170,7 @@ export const house = (p, x, z, turn = 0, c = 0x8a2f2a, k = 1, up = 0, light = 0x
     box(h, 0.5, 0.05, 0.09, s * 0.62, 1.2, 0.91, d);
   }
   box(h, 0.46, 1.05, 0.08, 0, 0.62, 0.9, d);
-  halo(h, 0, 1.2, 1.1, 3.2, light, 0.28);
+  h.userData.lit = { glass: g, halo: halo(h, 0, 1.2, 1.1, 3.2, light, 0.28) };
   return h;
 };
 // a person of the towns: everybody looks different, and not everybody is human (kind: fox, frog, owl, mushroom, candle)
@@ -211,8 +213,8 @@ export const folk = (p, x, z, o = {}) => {
 // Yony: a hood with nothing inside but two bright eyes and a grin, twig antlers, an orange scarf and a lantern
 export const yony = (p, x, z, o = {}) => {
   const c = o.cloak || 0x3a22c8, f = folk(p, x, z, { coat: c, skin: 0x0b0618, eyes: 0xffd84a, right: 0.35, out: 1.25, ...o }), m = M(c, { roughness: 0.85 }), t = M(0xff5a1a, { roughness: 0.7 }), h = f.userData.head;
-  for (const s of [-1, 1]) box(h, 0.11, 0.17, 0.02, s * 0.11, 0.27, 0.215, glow(0xffd84a, 2.6), 0.03).castShadow = false;
-  for (let i = 0; i < 5; i++) box(h, 0.045, 0.045, 0.02, (i - 2) * 0.062, 0.1 + 0.012 * (i - 2) ** 2, 0.215, glow(0xffd84a, 2), 0.01).castShadow = false;
+  for (const s of [-1, 1]) box(h, 0.11, 0.17, 0.02, s * 0.11, 0.27, 0.215, glow(0xffc72a, 1.5), 0.03).castShadow = false;
+  for (let i = 0; i < 5; i++) box(h, 0.045, 0.045, 0.02, (i - 2) * 0.062, 0.1 + 0.012 * (i - 2) ** 2, 0.215, glow(0xffc72a, 1.4), 0.01).castShadow = false;
   box(h, 0.64, 0.17, 0.56, 0, 0.5, -0.03, m, 0.07);
   box(h, 0.46, 0.16, 0.44, 0.03, 0.6, -0.06, m, 0.06).rotation.z = -0.15;
   box(h, 0.3, 0.15, 0.3, 0.11, 0.7, -0.09, m, 0.06).rotation.z = -0.5;
@@ -234,6 +236,7 @@ export const yony = (p, x, z, o = {}) => {
   const r = f.userData.right, l = lantern(r, 0, -0.66, 0, 0xff9a2a, 0.95, o.light ?? 9);
   l.rotation.set(o.right ?? 0.35, 0, -(1.37 + 0));
   l.position.set(0.24, -0.56, 0);
+  f.userData.lantern = l;
   return f;
 };
 // dark water that moves and carries the lights
@@ -253,6 +256,20 @@ export const water = (p, c = 0x0a2a5a, y = 0) => {
   };
   m.userData.move(0);
   return m;
+};
+// many small pieces become a few big ones (one for each color): much faster to draw. Only for things whose pieces never move
+export const bake = (p) => {
+  p.updateMatrixWorld(true);
+  const inv = p.matrixWorld.clone().invert(), by = new Map(), gone = [];
+  p.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || o.userData.alone) return;
+    const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld)), k = o.material.uuid + o.castShadow;
+    by.has(k) ? by.get(k).g.push(g) : by.set(k, { m: o.material, s: o.castShadow, g: [g] });
+    gone.push(o);
+  });
+  gone.forEach((o) => { while (o.children.length) p.attach(o.children[0]); o.removeFromParent(); });
+  for (const { m, s, g } of by.values()) { const q = new T.Mesh(mergeGeometries(g), m); q.castShadow = s; q.receiveShadow = true; p.add(q); }
+  return p;
 };
 // everything above the water once more, upside down under it
 export const mirror = (from, p) => {

@@ -1,0 +1,16 @@
+# YONY. OWNER RULES (Dec 24, 2026) - the bot reads its numbers from here.
+show: YONY
+timezone: America/New_York
+long:  {days: [Mon, Wed, Fri], minutes: [8, 10], fps: 24}    # 3 regular YouTube videos a week
+short: {a_day: 10, seconds: {95: 5, 170: 5}, fps: 24}         # 5 of 1:35 and 5 of 2:50 a day
+
+posting:
+  active: false            # nothing is posted until Jimmy has seen a video and says start
+
+# name: [voice, pitch, pace]. Two voices with a + are mixed into a new one, so nobody else sounds like it.
+voices:
+  teller: [am_fenrir+bm_fable, 0.95, 1.13]      # one calm storyteller tells every story
+banned_voices: [af_nicole, am_michael, bm_george]    # never, for anyone
+
+say:                   # how a name is said out loud
+  Yony: Yoni

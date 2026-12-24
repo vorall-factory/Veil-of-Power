@@ -6,4 +6,5 @@
 - Deep, interesting colors, never pale.
 - The people all look different, and many are not human: huge monsters, creatures, anything.
 - Titles are short and simply describe the video, with one emoji: "Lost Boats", "The Moon Moth".
-- Nothing is posted until he has seen a video and says start. How many a day: not decided yet.
+- Nothing is posted until he has seen a video and says start.
+- 10 Shorts a day (5 of 1:35, 5 of 2:50) and 3 long videos a week, the same schedule as Corie's Magic and Cliff's Gang.
