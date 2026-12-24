@@ -70,10 +70,34 @@ def score(voice, moods, sounds, seconds):
     room = band(R.normal(size=int(1.6 * SR)) * np.exp(-time(1.6) * 3.2), 200, 5000)
     room /= np.sqrt((room ** 2).sum())
     wet = lambda x: fftconvolve(x, room)[:n]
-    loud = np.sqrt(sosfilt(butter(1, 5, fs=SR, output="sos"), speech ** 2).clip(0))
-    under = 1 - np.clip(loud * 8, 0, 1)
-    sea = band(R.normal(size=n), 90, 700) * (.6 + .4 * np.sin(2 * np.pi * .16 * np.arange(n) / SR)) * .012
-    x = speech + .035 * wet(speech) + (music + .3 * wet(music)) * (.2 + .26 * under) + (fx + .3 * wet(fx)) * (.36 + .3 * under) + sea
+    # OWNER RULE (Dec 24): the voice is always clearly louder than the sea, the music and every other sound.
+    # Everything else goes down just before he talks and stays down until he stops.
+    q = 480
+    talk = np.array([np.abs(speech[i:i + q]).max() > .01 for i in range(0, n, q)], float)
+    talk = np.array([talk[max(0, i - 30):i + 15].max() for i in range(len(talk))])       # .15 s before, .3 s after
+    k = np.hanning(17)
+    talk = np.interp(np.arange(n), np.arange(len(talk)) * q, np.convolve(np.pad(talk, 8, "edge"), k / k.sum(), "valid"))
+    under = 1 - talk
+    sea = band(R.normal(size=n), 90, 700) * (.6 + .4 * np.sin(2 * np.pi * .16 * np.arange(n) / SR)) * .007
+    rest = (music + .3 * wet(music)) * (.11 + .24 * under) + (fx + .3 * wet(fx)) * (.12 + .33 * under) + sea * (.4 + .6 * under)
+    clear = sosfilt(butter(2, [900, 4200], "bandstop", fs=SR, output="sos"), rest)         # room for the words
+    rest = rest * under + clear * talk
+    rest = np.tanh(rest / .3) * .3
+    speech = np.tanh(speech * 2.1) / 1.25
+    # measured in every second he talks; where something is still too loud, it goes down more
+    worst, step = 99, SR // 2
+    for i in range(0, n - SR, step):
+        on = talk[i:i + SR] > .9
+        said = np.abs(speech[i:i + SR]) > .02
+        if on.mean() > .6 and said.mean() > .2:
+            r = 20 * np.log10(np.sqrt((speech[i:i + SR][on] ** 2).mean() / (rest[i:i + SR][on] ** 2).mean()))
+            if r < 16:
+                rest[i:i + SR] *= 1 - (1 - 10 ** ((r - 16) / 20)) * np.hanning(SR) ** .25 * talk[i:i + SR]
+                r = 20 * np.log10(np.sqrt((speech[i:i + SR][on] ** 2).mean() / (rest[i:i + SR][on] ** 2).mean()))
+            worst = min(worst, r)
+    print(f"[score] the voice is at least {worst:.0f} dB louder than everything behind it", flush=True)
+    if worst < 13:
+        raise SystemExit("[score] the voice is not loud enough")
+    x = speech + .03 * wet(speech) + rest
     x *= np.interp(np.arange(n) / SR, [0, .05, seconds - 1.2, seconds], [0, 1, 1, 0])
-    x = np.tanh(x * 1.25)
     return np.stack([x, x], 1) * .95 / np.abs(x).max()
