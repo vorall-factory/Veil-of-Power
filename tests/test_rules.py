@@ -5,8 +5,8 @@ import re
 from engine.show import CONFIG, path
 
 
-def test_nothing_is_posted_until_jimmy_says_start():
-    assert CONFIG["posting"]["active"] is False
+def test_jimmy_said_start():
+    assert CONFIG["posting"]["active"] is True and len(CONFIG["post_times"]["short"]) == 10
 
 
 def test_no_banned_voice():

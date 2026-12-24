@@ -6,7 +6,7 @@
 - Deep, interesting colors, never pale.
 - The people all look different, and many are not human: huge monsters, creatures, anything.
 - Titles are short and simply describe the video, with one emoji: "Lost Boats", "The Moon Moth".
-- Nothing is posted until he has seen a video and says start.
+- STARTED: he said "yes start yony" on Dec 24, 2026. The first Short goes out Dec 25 at 7 AM. The bot does everything by itself, no approval questions.
 - 10 Shorts a day (5 of 1:35, 5 of 2:50) and 3 long videos a week, the same schedule as Corie's Magic and Cliff's Gang.
 - The narrator is the same voice as in Corie's Magic and Cliff's Gang. It is never changed.
 - The narrator's voice is raised over the sea, the music and the other sounds. The other sounds are not turned down for it.

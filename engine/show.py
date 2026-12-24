@@ -20,7 +20,7 @@ def short_lengths(day) -> list[int]:
     """How long each of the day's Shorts is, in posting order. 1:35 and 2:50 take turns, and the next day they swap places,
     so both get the same hours and the views tell which length works better."""
     a, b = sorted(CONFIG["short"]["seconds"])
-    return [(a, b)[(i + day.toordinal()) % 2] for i in range(CONFIG["short"]["a_day"])]
+    return [(a, b)[(i + day.toordinal() + 1) % 2] for i in range(CONFIG["short"]["a_day"])]
 
 
 CONFIG = yaml.safe_load(open(path("config.yaml"), encoding="utf-8"))
