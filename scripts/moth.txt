@@ -3,6 +3,7 @@ seconds: 95
 idea: Somebody carries the moon up every night. Tonight, she is late.
 cast: rabbit=rabbit small, owl=owl, farmer=pumpkin, old=candle
 moon: none
+travel: horse
 In this town, the moon doesn't rise. Somebody carries it. | giant feel=scary moon=normal
 She's a moth, as wide as the valley, and she has never been late. | body ; face word=never
 Every night, at nine, she lifts the moon over the fields. And at nine, everybody goes to bed. | town moon=normal feel=calm ; window owl:stand word=bed
