@@ -1,26 +1,26 @@
 TITLE: Lost Boats ⛵
 .2 In this town, nobody takes a boat out after dark.
-.35 Because every boat that ever sank here... came back.
-.4 Not one by one. All together. As one giant.
-.6 He's as tall as a mountain, and he's made of a hundred broken boats.
-.35 And every night, he takes one step closer.
-.6 So every night, the fox rings the bell. The owl shuts her window. And the candle man blows himself out, just to be safe.
-.7 Then one night, a stranger walked onto the dock. His name was Yony.
-.35 He pointed at a boat. The frog said, nobody comes back from out there.
-.3 Yony just smiled. To be fair, he's always smiling.
-.7 He rowed until the water went quiet. Too quiet.
-.7 And then a hand came up, right under his boat.
-.6 It lifted him higher, and higher, all the way up to two burning eyes.
-.5 Yony didn't scream. He held up his lantern. And the giant opened his chest.
-.7 Inside, there were people. Every sailor this town had ever lost, sitting in the dark, waving.
-.5 The giant never sank those boats. He caught them.
-.45 For a hundred years, he's been trying to bring them home. But every time he got close, the town turned off its lights, and he couldn't find the way.
-.6 So Yony turned around, and lifted his lantern as high as he could.
-.5 One window lit up. Then another. Then the whole town.
-.7 And the giant took his last step. He knelt down, and he put them on the dock.
-.45 A grandfather.
-.5 A sister.
-.5 And a frog who was forty years late for dinner.
-.8 In the morning, the giant was gone. There were just a hundred empty boats, tied up in a row.
-.5 But Yony's boat was still out there. And inside, there was only a lantern, and a note.
-.6 It said, one sailor is still missing. His name is Yony.
+0.80 Because every boat that ever sank here... came back.
+0.80 Not one by one. All together. As one giant.
+1.00 He's as tall as a mountain, and he's made of a hundred broken boats.
+0.70 And every night, he takes one step closer.
+1.20 So every night, the fox rings the bell. The owl shuts her window. And the candle man blows himself out, just to be safe.
+1.15 Then one night, a stranger walked onto the dock. His name was Yony.
+0.65 He pointed at a boat. The frog said, nobody comes back from out there.
+0.65 Yony just smiled. To be fair, he's always smiling.
+1.00 He rowed until the water went quiet. Too quiet.
+1.10 And then a hand came up, right under his boat.
+1.10 It lifted him higher, and higher, all the way up to two burning eyes.
+0.90 Yony didn't scream. He held up his lantern. And the giant opened his chest.
+1.35 Inside, there were people. Every sailor this town had ever lost, standing in the dark, waving.
+0.85 The giant never sank those boats. He caught them.
+0.80 For a hundred years, he's been trying to bring them home. But every time he got close, the town turned off its lights, and he couldn't find the way.
+1.00 So Yony turned around, and lifted his lantern as high as he could.
+1.15 One window lit up. Then another. Then the whole town.
+1.20 And the giant took his last step. He knelt down, and he put them on the dock.
+1.20 A grandfather.
+0.85 A sister.
+0.80 And a frog who was forty years late for dinner.
+1.50 In the morning, the giant was gone. There were just a hundred empty boats, tied up in a row.
+0.95 But Yony's boat was still out there. And inside, there was only a lantern, and a note.
+1.00 It said, one sailor is still missing. His name is Yony.

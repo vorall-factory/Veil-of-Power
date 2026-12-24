@@ -172,7 +172,7 @@ export const SHOTS = [
   { n: "step", on: 4, from: [2.2, 2.6, 5.4], look: [0, 6.2, -20], fov: 58, mood: "big", sfx: [["stomp", 1.0], ["wave", 1.1]] },
   // 5 the bell, the window, the candle
   { n: "bell", on: 5, from: [[-3.2, 2.3, -1.6], [-3.6, 2.3, -1.0]], look: [-5.0, 2.45, 2.6], fov: 50, sfx: [["bell", 0.75], ["bell", 1.45], ["bell", 2.15]] },
-  { n: "owl", on: 5, word: "owl", at: -0.15, from: [[-1.6, 2.7, 5.0], [-1.2, 2.7, 5.5]], look: [-0.5, 2.6, 8.4], fov: 46, sfx: [["slam", 1.35, 0.6], ["owl", 0.1, 0.6]] },
+  { n: "owl", on: 5, word: "owl", at: -0.15, from: [[-1.6, 2.7, 5.0], [-1.2, 2.7, 5.5]], look: [-0.5, 2.6, 8.4], fov: 46, sfx: [["slam", 0.82, 0.6], ["owl", 0.1, 0.6]] },
   { n: "candle", on: 5, word: "candle", at: -0.25, from: [[3.9, 2.3, -0.2], [3.5, 2.3, 0.3]], look: [2.6, 2.1, 3.0], fov: 46, sfx: [["puff", 1.35]] },
   // 6 a stranger on the dock
   { n: "arrive", on: 6, from: [[0.3, 1.25, -7.4], [0.2, 1.5, -5.2]], look: [[0, 2.6, 4], [0, 2.3, 3]], fov: 48, sfx: [["steps", 0.2], ["steps", 1.7]] },
@@ -195,7 +195,7 @@ export const SHOTS = [
   { n: "chest", on: 12, word: "and", from: [[2.2, 8.6, -20.5], [1.0, 7.0, -21.5]], look: [[0, 6.6, -37], [0, 5.9, -37]], fov: 52, mood: "warm", sfx: [["creak", 0.1], ["magic", 0.8]] },
   // 13 every sailor
   { n: "sailors", on: 13, from: [[-1.8, 6.4, -25.2], [0.4, 5.8, -26.6]], look: [[0, 5.8, -36], [0, 5.5, -36]], fov: 46, mood: "warm" },
-  { n: "wave", on: 13, word: "sitting", from: [[1.5, 5.7, -30.6], [0.7, 5.6, -30.9]], look: [0, 5.6, -36], fov: 44, mood: "warm", sfx: [["choir", 0.3]] },
+  { n: "wave", on: 13, word: "standing", from: [[1.5, 5.7, -30.6], [0.7, 5.6, -30.9]], look: [0, 5.6, -36], fov: 44, mood: "warm", sfx: [["choir", 0.3]] },
   // 14 he caught them
   { n: "kind", on: 14, from: [[3.6, 12.6, -26.5], [2.6, 13.4, -27.4]], look: [0, 13.0, -36], fov: 50, mood: "warm" },
   // 15 a hundred years; the lights go off
@@ -245,7 +245,7 @@ export function pose(s, t, u, e, d) {
   if (n == "step") { gz = mix(-46, -38, sm(0.2, 1.15, u)); gy = 0.9 * Math.sin(PI * clamp((u - 0.2) / 0.95)); shake = Math.max(0, 1 - Math.abs(u - 1.25) * 1.7); set(who.fox, -1.5, D, 1.6, PI); set(who.candle, 0.1, D, 1.2, PI); set(who.owl, 1.3, D, 1.7, PI); for (const q of [who.fox, who.candle, who.owl]) q.position.y += 0.22 * Math.max(0, Math.sin(PI * clamp((u - 1.15) / 0.35))); near = [0, -4]; }
   if (n == "bell") { set(who.fox, -4.5, D, 2.5, PI + 0.55); const q = Math.sin((u - 0.4) * 9) * sm(0.2, 0.6, u); who.fox.userData.right.rotation.set(-0.3, 0, 2.7 + 0.22 * q); ding.rotation.z = 0.5 * q; who.fox.userData.head.rotation.y = 0.35 * Math.sin(u * 2.4); near = [-5, 1]; }
   else ding.rotation.z = 0;
-  if (n == "owl") { near = [0, 8]; set(who.owl, -0.5, 1.37, 8.62, PI); who.owl.userData.head.rotation.y = 0.5 * Math.sin(u * 3.5) * (1 - sm(0.8, 1.1, u)); const q = sm(1.1, 1.36, u); shut.forEach(([o, h]) => (o.rotation.y = -h * 2.6 * (1 - q))); }
+  if (n == "owl") { near = [0, 8]; set(who.owl, -0.5, 1.37, 8.62, PI); who.owl.userData.head.rotation.y = 0.5 * Math.sin(u * 3.5) * (1 - sm(0.4, 0.6, u)); const q = sm(0.6, 0.86, u); shut.forEach(([o, h]) => (o.rotation.y = -h * 2.6 * (1 - q))); }
   if (n == "candle") { set(who.candle, 2.6, D, 3.0, PI + 0.25); const p = sm(0.75, 1.2, u), f = u < 1.42; who.candle.userData.head.rotation.set(-0.3 * p * (1 - sm(1.4, 1.6, u)), 0, 0); flame.forEach((q) => (q.visible = f)); if (!f) wet = -1; near = [2, 2]; }
   if (n == "arrive") { const z = mix(5.4, 0.3, clamp(u / d)); set(yony, 0, D + 0.05 * Math.abs(Math.sin(u * 6)), z, PI); near = [0, 0]; }
   if (n == "hello") { set(yony, 0, D, 0.3, PI - 0.35); yony.userData.head.rotation.set(-0.05, 0.12 * Math.sin(u), 0.12 * sm(0.3, 0.8, u)); near = [0, 0]; }
@@ -297,7 +297,7 @@ export function pose(s, t, u, e, d) {
   yony.userData.right.rotation.z = up; lan.rotation.z = -up; const hang = mix(-0.36, 0.3, raise); lan.position.set(hang * Math.sin(up), -0.5 + hang * Math.cos(up), 0.02);
   lan.children.forEach((q) => { if (q.isLight) q.intensity = 12 + 26 * raise; if (q.isSprite) q.scale.setScalar(2 + 5 * raise); });
   // the lights of the town
-  const lit = (i) => (noon ? 0.15 : town == 1 ? (n == "owl" && i == 1 ? (u < 1.42 ? 1 : 0.02) : 1) : town == 0 ? 0 : town == -1 ? (u < 1.35 + (i % 4) * 0.35 ? 1 : 0.02) : i == 1 ? sm(0.2, 0.35, u) : i == 0 ? sm(1.2, 1.35, u) : sm(1.9 + (i % 5) * 0.1, 2.05 + (i % 5) * 0.1, u)) * (1 + 0.4 * bright);
+  const lit = (i) => (noon ? 0.15 : town == 1 ? (n == "owl" && i == 1 ? (u < 0.86 ? 1 : 0.02) : 1) : town == 0 ? 0 : town == -1 ? (u < 1.35 + (i % 4) * 0.35 ? 1 : 0.02) : i == 1 ? sm(0.2, 0.35, u) : i == 0 ? sm(1.2, 1.35, u) : sm(1.9 + (i % 5) * 0.1, 2.05 + (i % 5) * 0.1, u)) * (1 + 0.4 * bright);
   homes.forEach((h, i) => { h.glass.emissiveIntensity = 1.05 * lit(i); h.glass.color.setHex(lit(i) < 0.1 ? 0x1a0a2a : 0xffa030); h.halo.material.opacity = 0.32 * lit(i); });
   const all = lit(4), l2 = lit(7);
   lamps.forEach((l) => l.children.forEach((q) => { if (q.isSprite) q.material.opacity = 0.75 * all; }));

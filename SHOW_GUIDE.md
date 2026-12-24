@@ -8,3 +8,4 @@
 - Titles are short and simply describe the video, with one emoji: "Lost Boats", "The Moon Moth".
 - Nothing is posted until he has seen a video and says start.
 - 10 Shorts a day (5 of 1:35, 5 of 2:50) and 3 long videos a week, the same schedule as Corie's Magic and Cliff's Gang.
+- The narrator is the same voice as in Corie's Magic and Cliff's Gang. It is never changed.
