@@ -28,7 +28,7 @@ for (const s of [-1, 1]) { const o = G(sill, s * 0.62, 2.68, -0.24); box(o, 0.6,
 const shade = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({ color: 0x05020c, transparent: true, opacity: 0.6, depthWrite: false })); shade.rotation.x = -PI / 2; A.add(shade);
 const tears = [0, 1, 2, 3].map(() => box(A, 0.5, 0.8, 0.3, 0, 0, 0, glow(0x6ad8ff, 0.8), 0.2));
 // ---------- the giant
-const Q = giant(A, S.giant || {}), F = Q.face, inThings = [];
+const Q = giant(A, { ...S.giant, lights: S.inside == "lights" }), F = Q.face, inThings = [];
 if (S.inside && S.inside != "nothing") for (let r = 0; r < 3; r++) {
   box(Q.inside, 4.6, 0.22, 1.5, 0, 2.5 + r * 2.15, 0, k.wood([0x9a4a2a, 0x7a2a4a, 0x5a2a7a][r]), 0.04);
   for (let i = 0; i < 3; i++) {
@@ -67,6 +67,7 @@ const VIEW = {
   many: { from: [[-5, 6.4, 4], [-2.5, 7.4, 5]], look: [[1, 1.2, -16], [0.5, 1.4, -18]], fov: 62, feel: "still", sfx: ["sea"] },
   huge: { from: [[-5.0, 1.2 + land, -6], [-3.0, 1.4 + land, -9]], look: [[0, 6.5, -34], [0, 7.6, -34]], fov: 64, feel: "big", sfx: [["low", 0]] },
   gone: { from: [[-3.6, 4.4, 4.4], [-2.2, 5.0, 5.0]], look: [[0.4, 2.4, -14], [0.2, 2.8, -16]], fov: 60, feel: "hush", sfx: ["sea"] },
+  little: { from: [[0.9, 3.1, -0.4], [0.5, 3.0, -1.1]], look: [[0, 2.7, -11], [0, 2.7, -11]], fov: 52, feel: "warm" },
   poster: { from: [[0.25, 2.1, 2.5], [0.25, 2.1, 2.5]], look: [[0, 3.75, -6], [0, 3.75, -6]], fov: 64, feel: "big" },
   last: { from: [[0.5, 2.35, -4.4], [0.7, 2.6, -3.0]], look: [[0, 1.9, -9], [0, 4.6, -26]], fov: 54, feel: "hush", sfx: [["low", 2.2, 0.9]] },
 };
@@ -74,7 +75,7 @@ export const SHOTS = S.shots.map((s, i) => {
   const v = VIEW[s.view] || VIEW.giant, m = s.view == "above" || s.view == "window" || s.view == "step" ? 1 : (i * 7 + seed) % 2 ? -1 : 1, plainSide = ["hand", "lift", "meet", "on_hand", "inside", "inside_close", "last", "crowd", "kneel", "poster"].includes(s.view) ? 1 : m;
   const flip = (p) => (Array.isArray(p[0]) ? p.map((q) => [q[0] * plainSide, q[1], q[2]]) : [p[0] * plainSide, p[1], p[2]]);
   const calm = ["warm", "sad", "happy"].includes(s.feel), mood = s.time == "morning" ? "day" : calm ? "warm" : s.feel == "scary" && v.feel == "still" ? "hush" : s.feel == "funny" && v.feel == "hush" ? "still" : v.feel;
-  return { ...s, from: flip(v.from), look: flip(v.look), fov: v.fov, side: plainSide, mood, sfx: [...(v.sfx || []), ...(s.lights == "going_off" ? [["click", 0.5], ["click", 0.85], ["click", 1.2], ["powerdown", 1.3, 0.5]] : s.lights == "going_on" ? [["click", 0.25], ["click", 0.9], ["chime", 1.4]] : []), ...(s.who || []).flatMap((q) => ({ ring: [["bell", 0.4], ["bell", 1.1]], jump: [["pop", 0.3, 0.6]], cry: [["mouse", 0.3, 0.25]], sleep: [["snore", 0.3, 0.35]] })[q.split(":")[1]] || [])] };
+  return { ...s, from: flip(v.from), look: flip(v.look), fov: v.fov, side: plainSide, mood, sfx: [...(v.sfx || []), ...(s.weather == "storm" ? [["thunder", 0.4, 0.8], ["rain", 0, 0.8]] : s.weather == "rain" ? [["rain", 0, 0.9]] : []), ...(s.lights == "going_off" ? [["click", 0.5], ["click", 0.85], ["click", 1.2], ["powerdown", 1.3, 0.5]] : s.lights == "going_on" ? [["click", 0.25], ["click", 0.9], ["chime", 1.4]] : []), ...(s.who || []).flatMap((q) => ({ ring: [["bell", 0.4], ["bell", 1.1]], jump: [["pop", 0.3, 0.6]], cry: [["mouse", 0.3, 0.25]], sleep: [["snore", 0.3, 0.35]] })[q.split(":")[1]] || [])] };
 });
 // ---------- what a person does
 const reset = (o) => { const q = o.userData; q.left.rotation.set(0, 0, -0.12); q.right.rotation.set(0, 0, 0.12); q.head.rotation.set(0, 0, 0); o.rotation.set(0, o.rotation.y, 0); };
@@ -152,6 +153,8 @@ export function pose(s, t, u, e, d) {
   if (v == "thing") { put(crate, 0, D, -2.5, 0.3); const q = T1[s.thing || "lantern"]; put(q, 0, D + 0.57, -2.5, PI + 0.35 * Math.sin(u * 0.8)); q.scale.setScalar(s.thing == "table" || s.thing == "bed" || s.thing == "ladder" ? 0.6 : 0.9); if (who[0]) person(hero, 1.05 * -s.side, D, -1.7, PI + 0.3 * -s.side, doing); }
   if (v == "huge") { near = [0, -30]; const q = huge[s.thing || "door"]; if (q) { q.visible = true; q.position.set(0, does == "rise" ? mix(-18, 0.4, sm(0.1 * d, 0.7 * d, u)) : 0.4, -36); if (does == "rise") { shake = 0.25; wetU = u - 0.4; at = [0, -33, 2.2]; } } if (who[0]) person(hero, 0.6 * s.side, wet ? D : D - 0.1, wet ? -8 : -13, PI, doing); }
   if (v == "last") { put(crate, 0, D - 0.35, -7.2, 0.2); const q = T1[s.thing || "lantern"]; put(q, 0, D + 0.22, -7.2, PI); q.rotation.y = 0.2; q.scale.setScalar(0.95); near = [0, -8]; if (does != "absent") { const r = sm(0.36 * d, 0.68 * d, u); g.seen = r > 0; g.z = -44; g.y = mix(-24, wet ? -8 : -7, r); g.eye = r; g.nod = 0.1; } if (who[0]) { person(hero, 1.0 * -s.side, D, -8.0, 0.35 * s.side, doing); } }
+  if (v == "little") { there(); g.z = -11.5; g.size = 0.19; g.y = wet ? 0 : 0.7; near = [0, -8]; g.soft = 1; if (does == "rise") g.y = mix(-4.5, wet ? 0 : 0.7, p); who.forEach(([n, w], i) => person(n, [-0.6, 0.65, 0][i], D, [-6.4, -6.1, -5.0][i], PI + [0.15, -0.15, 0][i], w, i)); }
+  g.lamps = v == "little" ? (i) => +(i == 3) : s.lights == "off" ? 0 : s.lights == "going_off" ? (i) => (u < 0.4 + (i % 4) * 0.3 ? 1 : 0) : s.lights == "going_on" ? (i) => sm(0.3 + i * 0.12, 0.4 + i * 0.12, u) : 1;
   mood();
   Q.pose(g);
   inThings.forEach((f, i) => { f.position.y = f.userData.at + 0.05 * Math.abs(Math.sin(t * 3 + i)); if (f.userData.right) { f.userData.right.rotation.set(0, 0, i % 2 ? 2.7 + 0.3 * Math.sin(t * 7 + i) : 0.5); f.userData.left.rotation.set(0, 0, i % 2 ? -0.4 : -2.7 - 0.3 * Math.sin(t * 6 + i)); } });
@@ -163,8 +166,16 @@ export function pose(s, t, u, e, d) {
   const L = s.lights || "on", from = from0 || Array.isArray(s.from[0]) ? lerp(s.from[0], s.from[1], e) : s.from, to = look || (Array.isArray(s.look[0]) ? lerp(s.look[0], s.look[1], e) : s.look);
   const lit = (i) => (L == "off" ? 0 : L == "going_off" ? (u < 0.5 + (i % 4) * 0.35 ? 1 : 0.02) : L == "going_on" ? (i == 1 ? sm(0.2, 0.35, u) : i == 0 ? sm(0.85, 1.0, u) : sm(1.3 + (i % 5) * 0.1, 1.45 + (i % 5) * 0.1, u)) : v == "window" && i == 1 && does != "stay" ? (u < 0.86 ? 1 : 0.02) : 1);
   const m = s.moon || S.moon || "normal";
-  W.light({ t, noon, near, wide: near[1] < -20 || v == "kneel" || v == "step", looksBack: to[2] > from[2], from, look: to, lit, gloom: L == "off" ? 0.35 : 0, moonAt: m == "none" ? null : m == "huge" ? [4, 34, -150, 2.6] : [20 * (seed % 2 ? 1 : -1), 40, -150, 1] });
+  W.light({ t, noon, near, wide: near[1] < -20 || v == "kneel" || v == "step", looksBack: to[2] > from[2], from, look: to, lit, gloom: L == "off" ? 0.12 : 0, moonAt: m == "none" ? null : m == "huge" ? [4, 34, -150, 2.6] : [20 * (seed % 2 ? 1 : -1), 40, -150, 1] });
   W.splash(at[0], at[1], wetU, at[2]);
-  return { shake, look, from: from0, glow: noon ? 0.2 : 0.36, edge: noon ? 0.4 : 0.6, gray: s.gray || 0 };
+  return { shake, look, from: from0, glow: noon ? 0.2 : 0.36, edge: noon ? 0.4 : 0.6, gray: s.gray || 0, over: s.weather && ((g, w, h) => weather(g, w, h, t, s.weather)) };
 }
 export const render = (gl, sc, cam) => W.render(gl, sc, cam);
+
+function weather(g, w, h, t, kind) {
+  if (kind == "snow") { g.fillStyle = "rgba(255,255,255,.85)"; for (let i = 0; i < 120; i++) { const r = 3 + 9 * rnd(i * 5); g.beginPath(); g.arc(((rnd(i) * 1.2 + 0.03 * Math.sin(t + i)) * w + t * 30) % (w * 1.1), ((rnd(i * 3) + t * (0.1 + 0.12 * rnd(i * 7))) % 1.05) * h, r, 0, 7); g.fill(); } return; }
+  g.strokeStyle = "rgba(190,220,255,.42)"; g.lineWidth = 4; g.beginPath();
+  for (let i = 0; i < (kind == "storm" ? 170 : 110); i++) { const a = ((rnd(i) * 1.3 - 0.1) * w + t * 120) % (w * 1.2), b = ((rnd(i * 3) + t * (1.7 + rnd(i * 7))) % 1.1) * h * 1.1 - 100; g.moveTo(a, b); g.lineTo(a - 16, b + 80 + 50 * rnd(i * 5)); }
+  g.stroke();
+  if (kind == "storm" && (t * 0.45) % 1 < 0.04) { g.fillStyle = "rgba(230,235,255,.55)"; g.fillRect(0, 0, w, h); }
+}

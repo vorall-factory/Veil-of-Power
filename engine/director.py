@@ -40,6 +40,7 @@ VIEWS = {
     "inside": ("the giant's chest opens like two doors and we see what it hides", 0, 1, False, True),
     "inside_close": ("close: what is inside the giant's chest", 0, 0, False, True),
     "kneel": ("the giant kneels in front of the town and puts down 1-3 people, or the thing", 0, 3, False, True),
+    "little": ("a small, young one of the same kind as the giant, only as big as a house, next to the path; people may look at it", 0, 3, False, True),
     "town": ("the whole town from outside, with its lights", 0, 3, False, False),
     "crowd": ("many townspeople together (the first one tells what all of them do)", 0, 3, False, False),
     "window": ("somebody in a window shuts it", 1, 1, False, False),
@@ -112,7 +113,7 @@ def shot(asked: dict, world: dict, line: int, last: bool, r: random.Random) -> d
     thing = pick(asked.get("thing"), THINGS, "")
     if thing or needs or any(w.endswith(":hold") for w in who):
         s["thing"] = thing or world["thing"]
-    for key, allowed in (("feel", FEELS), ("lights", ("on", "off", "going_on", "going_off")), ("time", ("night", "morning")), ("moon", ("normal", "huge", "none"))):
+    for key, allowed in (("feel", FEELS), ("lights", ("on", "off", "going_on", "going_off")), ("time", ("night", "morning")), ("moon", ("normal", "huge", "none")), ("weather", ("rain", "snow", "storm"))):
         if q := pick(asked.get(key), allowed, ""):
             s[key] = q
     if asked.get("gray") is True:
@@ -122,7 +123,7 @@ def shot(asked: dict, world: dict, line: int, last: bool, r: random.Random) -> d
 
 # what else can be shown while the same line goes on
 MORE = {"rise": "face", "giant": "body", "body": "face", "face": "giant", "step": "behind", "behind": "face", "bay": "close", "people": "close", "close": "people", "arrive": "close", "travel": "close", "hand": "lift", "lift": "meet", "meet": "on_hand",
-        "on_hand": "meet", "inside": "inside_close", "inside_close": "inside", "kneel": "crowd", "town": "crowd", "crowd": "town", "window": "town", "thing": "people", "many": "bay", "huge": "bay", "gone": "crowd", "above": "travel", "last": "thing"}
+        "on_hand": "meet", "inside": "inside_close", "inside_close": "inside", "kneel": "crowd", "little": "people", "town": "crowd", "crowd": "town", "window": "town", "thing": "people", "many": "bay", "huge": "bay", "gone": "crowd", "above": "travel", "last": "thing"}
 
 
 def build(story: dict, lines: list[dict]) -> dict:
@@ -134,7 +135,7 @@ def build(story: dict, lines: list[dict]) -> dict:
         asked = [a for a in story["lines"][i].get("shots") or [] if isinstance(a, dict)] or [{}]
         end = lines[i + 1]["start"] if i + 1 < len(lines) else l["end"] + 2.4
         length, last = end - l["start"], i == len(lines) - 1
-        some = [shot(a, world, i, last, r) for a in asked[:1 if length < 2.6 else 2 if length < 5.6 else 3]]
+        some = [shot(a, world, i, last, r) for a in asked[:1 if length < 2.4 else 2 if length < 5.6 else 3]]
         if last:                                                # it always ends on the picture that stays in your head
             if some[-1]["view"] not in ("last", "face", "gone", "close", "huge", "many", "crowd", "inside_close"):
                 some[-1] = shot({"view": "last", "thing": some[-1].get("thing"), "feel": some[-1].get("feel")}, world, i, True, r)

@@ -65,6 +65,11 @@ def problems(lines: list[str], goal: int) -> list[str]:
     for w in ("school", "teacher", "classroom", "roblox", "blood", "gun", "kill", "suddenly", "little did"):
         if re.search(rf"\b{w}", text):
             bad.append(f'the word "{w}" is not allowed')
+    ours = " ".join(MODEL + [l["say"] for q in stories.SCRIPTS.values() for l in q["lines"]]).lower()
+    w = re.sub(r"[^a-z' ]", "", text).split()
+    mine = " " + " ".join(re.sub(r"[^a-z' ]", "", ours).split()) + " "
+    if len(lines) < 200 and (same := {" ".join(w[i:i + 6]) for i in range(len(w) - 5) if f" {' '.join(w[i:i + 6])} " in mine}):
+        bad.append(f"these words are copied from another story of ours: {sorted(same)[:4]}")
     if "yony" not in text:
         bad.append("Yony is not in it")
     return bad
@@ -153,7 +158,7 @@ Return JSON: {{"title": "2 to 4 plain words that describe it, and one emoji", "i
         lines = [x for x in (_clean(q.get("say") if isinstance(q, dict) else q) for q in out["lines"]) if x]
         bad = problems(lines, goal)
         if best is None or len(bad) < len(best):
-            best, found = bad, out | {"lines": lines}
+            best, found = bad, out | {"lines": lines, "light": light}
         if not bad:
             break
         print(f"[writer] try {attempt + 1}: {bad}", flush=True)
@@ -224,6 +229,7 @@ RULES:
 - The giant only opens its chest (inside) once, at the truth, if the story has something hidden in it. Keep it away until the words get there.
 - feel: calm, scary, sad, funny, warm, happy: what the viewer should feel. After the truth it is mostly warm.
 - time "morning" only when the words say it is morning or the next day; then every shot after it is morning too, until it is night again.
+- weather: "rain", "snow" or "storm" when the words say so.
 - lights: "going_off", "going_on", "off", "on" for the lights of the town, only when the words say so.
 - The first shot is the strongest picture of the whole film. The last shot is "last", or another picture that stays in your head.
 EXAMPLES from another film:
@@ -257,7 +263,10 @@ def title(text: str) -> str:
 
 def write(story: dict, seconds: int, done: list[str]) -> dict:
     """One finished story. RuntimeError when Gemini has no room or the result is not good enough: the next run tries again."""
-    text = polish(words(story, seconds, done), round((seconds - 3) * WORDS_A_SECOND))
+    goal = round((seconds - 3) * WORDS_A_SECOND)
+    text = words(story, seconds, done)
+    if text.get("light"):                                       # what the best model wrote is not touched by the light one
+        text = polish(text, goal)
     if story.get("title"):
         text["title"] = story["title"]                         # OWNER RULE: the title is his topic
     else:

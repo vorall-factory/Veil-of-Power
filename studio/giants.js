@@ -70,6 +70,9 @@ export function giant(p, o = {}) {
   if (cr == "flowers") for (let i = 0; i < 9; i++) box(skull, 0.8, 0.5, 0.8, -2 + i * 0.5, 2.6 + 0.3 * rnd(i), 0.6 - rnd(i * 3) * 1.2, [0xff3a7a, 0xffc02a, 0xffffff][i % 3], 0.18);
   for (const s of [-1, 1]) if (body != "hood") box(skull, 1.5, 1.35, 0.3, s * 1.1, 0.5, 1.72, 0x08021a, 0.1);
   bake(skull);
+  // the lights of the town hang in his antlers
+  const hung = [];
+  if (cr == "antlers" && o.lights) for (const s of [-1, 1]) for (const [x, y, z] of [[2.3, 3.4, 0.9], [3.7, 4.6, 0.6], [4.5, 6.6, 0.5], [1.3, 5.3, 0.9], [2.9, 7.4, 0.3]]) { box(head, 0.05, 0.9, 0.05, s * x, y + 0.6, z, 0x100818); const l = k.lantern(head, s * x, y, z, 0xffa030, 2.3), g = l.children[0]; g.material = glow(0xffa030, 1.5); hung.push([g, l.children.find((q) => q.isSprite)]); }
   const jaw = G(head, 0, -1.55, 0.2), mouth = o.mouth || (body == "bird" ? "none" : "teeth");
   if (body != "hood" && body != "bird") box(jaw, 4.2, 0.62, 3.5, 0, -0.35, 0.1, w(2), Math.min(round, 0.25));
   const out = body == "beast" || body == "serpent" ? 3.45 : body == "hood" ? 1.45 : 1.75;
@@ -106,7 +109,8 @@ export function giant(p, o = {}) {
     S, inside, trunk, head, face: [0, head.position.y + 0.4 * big, head.position.z + 2 * big], big,
     pose(q) {
       S.visible = q.seen; if (!q.seen) return;
-      S.position.set(q.x || 0, q.y || 0, q.z); S.rotation.y = q.turn || 0;
+      S.position.set(q.x || 0, q.y || 0, q.z); S.rotation.y = q.turn || 0; S.scale.setScalar(q.size || 1);
+      hung.forEach(([g, h], i) => { const on = q.lamps == null ? 1 : typeof q.lamps == "function" ? q.lamps(i) : q.lamps; g.material.emissiveIntensity = 1.5 * on; g.material.color.setHex(on < 0.1 ? 0x1a0a2a : 0xffa030); h.material.opacity = 0.75 * on; });
       head.rotation.set(q.nod ?? 0.12, q.side || 0, q.tilt || 0); jaw.rotation.x = q.mouth || 0; jaw.position.y = -1.55 - 0.7 * (q.mouth || 0);
       trunk.visible = head.visible = !q.only; doors.forEach((d, i) => { d.visible = !q.only; d.rotation.y = (i ? 1 : -1) * 2.0 * (q.chest || 0); });
       for (const g of ["a", "b", "hand"]) arms[1][g].visible = !q.only;

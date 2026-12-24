@@ -36,11 +36,11 @@ And the smith, who could bend iron with his hands, said, I sleep under my bed. |
 Click. Click. Click. | town lights=going_on feel=warm
 They came on all at once, like somebody had spilled the stars. | giant lights=on feel=warm ; crowd boy:happy word=stars feel=happy
 And now there was enough light to see what was in the lake. | bay boy:look_up,smith:look_up,widow:look_up stand feel=scary
-It was a calf. | rise feel=warm
-A small one. Only as big as the church. It had fallen through the ice, and it had been crying for its father for nine nights. | huge yony:lantern thing=stone rise feel=sad ; face cry word=crying feel=sad
+It was a calf. | little rise lights=off feel=warm
+A small one. Only as big as the church. It had fallen through the ice, and it had been crying for its father for nine nights. | little yony:lantern,boy:look_up sad feel=sad ; close widow:sad word=crying feel=sad
 And everybody had heard it. And nobody had said so. | crowd smith:sad feel=sad
 The whole town pulled. The stag bent down so low that his lanterns touched the water. | crowd smith:shout feel=warm ; kneel boy:happy word=bent feel=warm
 Now there are two of them, out there on the lake. | giant smile feel=warm
-The little one doesn't have antlers yet. It only carries one light. | face smile feel=warm
+The little one doesn't have big antlers yet. It only carries one light. | little boy:wave smile feel=warm
 It isn't the boy's. It isn't anybody's from this town. | close boy:think feel=calm
 It's orange. And when somebody far away is afraid and doesn't say it... it blinks. | thing boy:look_up thing=lantern feel=calm ; last blink thing=lantern word=blinks feel=warm
