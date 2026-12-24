@@ -1,7 +1,7 @@
-// Films one YONY story. A story (studio/stories/*.js) gives: SHOTS (when, where the camera is) and pose(shot, t, u, k) that puts everything in its place.
+// Films one YONY story. A story (studio/stories/*.js, or studio/stage.js for the stories of the bot) gives: SHOTS (when, where the camera is) and pose(shot, t, u, k) that puts everything in its place.
 import { smooth } from "./smooth.js";
 import { T, W, H, gl, sc, cam, LINES, clamp, sm, mix, back } from "./core.js";
-import * as story from "./stories/lost_boats.js";
+export function run(story) {
 const END = window.LENGTH;
 const SHOTS = story.SHOTS.map((s) => {
   const l = LINES[s.on ?? s.after], w = s.word && l.words.filter(([q]) => q.toLowerCase().replace(/[^a-z']/g, "") == s.word)[(s.nth || 1) - 1];
@@ -68,6 +68,7 @@ window.draw = (t) => {
   const q = g.createRadialGradient(W / 2, H * 0.48, H * 0.28, W / 2, H * 0.5, H * 0.7);
   q.addColorStop(0, "rgba(4,0,14,0)"); q.addColorStop(1, `rgba(4,0,14,${o.edge ?? 0.62})`);
   g.fillStyle = q; g.fillRect(0, 0, W, H);
+  if (o.gray) { g.globalCompositeOperation = "saturation"; g.globalAlpha = o.gray; g.fillStyle = "#777"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
   if (o.over) o.over(g, W, H);
   const black = Math.max(i ? 0 : 1 - sm(0, 0.35, t), sm(END - 0.5, END, t), s.fade ? 1 - sm(0, s.fade, u) : 0, s.out ? sm(d - s.out, d, u) : 0);
   if (black) { g.fillStyle = `rgba(4,0,12,${black})`; g.fillRect(0, 0, W, H); }
@@ -75,3 +76,4 @@ window.draw = (t) => {
   return out.toDataURL("image/jpeg", 0.93);
 };
 window.ready = document.fonts.load("900 90px Montserrat").then(() => 1);
+}

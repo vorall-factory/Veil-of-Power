@@ -39,7 +39,9 @@ def level(x, top):
     return np.clip(x * np.interp(np.arange(len(x)), np.arange(m) * q + q / 2, g), -.98, .98)
 
 
-def score(voice, moods, sounds, seconds):
+def score(voice, moods, sounds, seconds, n_story=1):
+    # every story has its own key, speed and order of chords, so the music is never twice the same
+    key, BEAT, first = (0, -2, 3, -4, 2, -3, 1)[(n_story - 1) % 7], (.8, .86, .75, .82, .78)[(n_story - 1) % 5], (n_story - 1) % 4
     n = int(seconds * SR)
     v = np.interp(np.arange(len(voice) * SR // RATE) * RATE / SR, np.arange(len(voice)), voice)
     speech = np.zeros(n)
@@ -57,7 +59,7 @@ def score(voice, moods, sounds, seconds):
     bar, i, t = BEAT * 4, 0, 0.0
     while t < seconds:
         bright = mood(t + bar / 2) in ("warm", "day")
-        c = (BRIGHT if bright else DARK)[i % 4]
+        c = tuple(x + key for x in (BRIGHT if bright else DARK)[(i + first) % 4])
         put(bus[0], pad(c[1:], bar + 1.4), max(0, t - .3), .16)
         put(bus[0], pad(c[:1], bar + 1.0), max(0, t - .2), .22)
         for k, s in enumerate((0, 3, 5, 6) if not bright else (0, 1, 2, 3, 4, 5, 6)):

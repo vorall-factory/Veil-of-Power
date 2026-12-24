@@ -10,3 +10,4 @@
 - 10 Shorts a day (5 of 1:35, 5 of 2:50) and 3 long videos a week, the same schedule as Corie's Magic and Cliff's Gang.
 - The narrator is the same voice as in Corie's Magic and Cliff's Gang. It is never changed.
 - The narrator's voice is raised over the sea, the music and the other sounds. The other sounds are not turned down for it.
+- "Lost Boats" is the model: he said it is the best video we ever made, and every YONY video is made like it: a new town, a new giant, a truth that changes everything, one more turn in the last line.

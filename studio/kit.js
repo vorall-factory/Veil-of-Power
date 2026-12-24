@@ -176,7 +176,7 @@ export const house = (p, x, z, turn = 0, c = 0x8a2f2a, k = 1, up = 0, light = 0x
 // a person of the towns: everybody looks different, and not everybody is human (kind: fox, frog, owl, mushroom, candle)
 export const folk = (p, x, z, o = {}) => {
   const f = G(p, x, o.y || 0, z), coat = M(o.coat || 0x6a1f3a, { roughness: 0.85 }), dark = M(o.legs || 0x1a0f16);
-  const skins = { fox: 0xff6a1a, frog: 0x3ac83a, owl: 0x9a6a4a, mushroom: 0xffe6c0, candle: 0xfff0c0 }, skin = M(o.skin || skins[o.kind] || 0xc98a5e, { roughness: 0.7 });
+  const skins = { human: 0xc98a5e, cat: 0x3a3a5a, rabbit: 0xf0e0e8, bear: 0x8a4a2a, crow: 0x2a2440, cactus: 0x2fae5a, fish: 0x2ab0e0, snowman: 0xf4f8ff, pumpkin: 0xff7a1a, moon: 0xffe9a0, stone: 0x8a90a8, ghost: 0xd8f0ff, clock: 0xffd98a, tree: 0x8a5a2a, fox: 0xff6a1a, frog: 0x3ac83a, owl: 0x9a6a4a, mushroom: 0xffe6c0, candle: 0xfff0c0 }, skin = M(o.skin || skins[o.kind] || 0xc98a5e, { roughness: 0.7 });
   f.rotation.y = o.turn || 0;
   f.scale.setScalar(o.k || 1);
   for (const s of [-1, 1]) {
@@ -201,6 +201,21 @@ export const folk = (p, x, z, o = {}) => {
     if (o.kind == "fox") { box(h, 0.15, 0.24, 0.1, s * 0.16, 0.54, 0, skin, 0.03).rotation.z = -s * 0.2; box(h, 0.12, 0.12, 0.05, s * 0.15, 0.12, 0.2, 0xffffff, 0.03); }
     if (o.kind == "owl") box(h, 0.12, 0.2, 0.1, s * 0.18, 0.5, 0, skin, 0.03).rotation.z = s * 0.4;
   }
+  const K = o.kind, dk = 0x0a0608;
+  if (K == "cat") for (const s of [-1, 1]) { box(h, 0.14, 0.17, 0.1, s * 0.15, 0.52, 0, skin, 0.03).rotation.z = -s * 0.25; box(h, 0.2, 0.02, 0.02, s * 0.2, 0.14, 0.22, 0xffffff, 0.005).rotation.z = s * 0.15; }
+  if (K == "cat" || K == "rabbit" || K == "bear") box(h, 0.08, 0.06, 0.05, 0, 0.17, 0.22, K == "bear" ? dk : 0xff7aa0, 0.02);
+  if (K == "rabbit") for (const s of [-1, 1]) box(h, 0.12, 0.46, 0.09, s * 0.11, 0.64, 0, skin, 0.04).rotation.z = -s * 0.12;
+  if (K == "bear") { for (const s of [-1, 1]) box(h, 0.16, 0.15, 0.1, s * 0.18, 0.47, 0, skin, 0.05); box(h, 0.24, 0.16, 0.1, 0, 0.13, 0.21, 0xd8a070, 0.05); }
+  if (K == "crow") box(h, 0.12, 0.11, 0.3, 0, 0.15, 0.32, 0xffa01a, 0.03);
+  if (K == "cactus") { for (let i = 0; i < 9; i++) box(h, 0.03, 0.03, 0.08, -0.18 + (i % 3) * 0.18, 0.36 - ((i / 3) | 0) * 0.02, 0.2, 0xfff0c0, 0.005); box(h, 0.2, 0.12, 0.2, 0.05, 0.5, 0, 0xff4a9a, 0.05); }
+  if (K == "fish") { box(h, 0.08, 0.3, 0.34, 0, 0.55, -0.04, 0xff7a3a, 0.03); for (const s of [-1, 1]) box(h, 0.12, 0.2, 0.05, s * 0.28, 0.2, 0, 0xff7a3a, 0.02).rotation.y = s * 0.5; }
+  if (K == "snowman") box(h, 0.08, 0.08, 0.3, 0, 0.17, 0.32, 0xff7a1a, 0.03);
+  if (K == "pumpkin") { box(h, 0.1, 0.16, 0.1, 0, 0.52, 0, 0x2f7a2a, 0.03); for (let i = 0; i < 5; i++) box(h, 0.05, 0.06, 0.02, -0.14 + i * 0.07, 0.1 + 0.012 * (i - 2) ** 2, 0.212, glow(0xffd23a, 1.5), 0.01); }
+  if (K == "moon") { box(h, 0.3, 0.3, 0.3, 0.2, 0.36, -0.02, skin, 0.1); halo(h, 0, 0.26, 0.1, 1.6, 0xffe9a0, 0.4); }
+  if (K == "stone") box(h, 0.34, 0.12, 0.3, 0.02, 0.5, 0, moss(0x3aa04a), 0.04);
+  if (K == "ghost") halo(h, 0, 0.1, 0, 2.2, 0x9ad8ff, 0.35);
+  if (K == "clock") { box(h, 0.4, 0.4, 0.03, 0, 0.24, 0.2, 0xffffff, 0.12); box(h, 0.03, 0.14, 0.02, 0, 0.3, 0.225, dk, 0.005); box(h, 0.1, 0.03, 0.02, 0.05, 0.24, 0.225, dk, 0.005); }
+  if (K == "tree") for (let i = 0; i < 5; i++) box(h, 0.26, 0.2, 0.26, Math.cos(i * 1.3) * 0.16, 0.55 + 0.07 * (i % 2), Math.sin(i * 1.3) * 0.14, moss(o.hair || 0xff5a3a), 0.06);
   if (o.kind == "fox") box(h, 0.17, 0.13, 0.2, 0, 0.12, 0.27, 0xffffff, 0.04), box(h, 0.08, 0.07, 0.05, 0, 0.17, 0.38, 0x0a0608, 0.02);
   if (o.kind == "owl") box(h, 0.1, 0.13, 0.12, 0, 0.17, 0.25, 0xffa01a, 0.03);
   if (o.kind == "frog") box(h, 0.34, 0.03, 0.02, 0, 0.12, 0.213, 0x0a3a14, 0.01);

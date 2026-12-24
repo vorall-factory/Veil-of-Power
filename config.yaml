@@ -4,8 +4,15 @@ timezone: America/New_York
 long:  {days: [Mon, Wed, Fri], minutes: [8, 10], fps: 24}    # 3 regular YouTube videos a week
 short: {a_day: 10, seconds: {95: 5, 170: 5}, fps: 24}         # 5 of 1:35 and 5 of 2:50 a day
 
+post_times:            # New York time, the same as Corie's Magic and Cliff's Gang
+  short: ["07:00", "11:30", "13:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"]
+
 posting:
-  active: false            # nothing is posted until Jimmy has seen a video and says start
+  active: false            # nothing is posted until Jimmy says "start yony"
+  from: 2026-12-25         # the first day
+  hours_ahead: 30          # how early the videos are made
+  at_once: 3               # videos GitHub makes at the same time
+  email: jimmy@voralltech.com
 
 # name: [voice, pitch, pace]
 voices:
