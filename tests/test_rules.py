@@ -21,7 +21,7 @@ def test_stories_start_the_right_way_and_titles_are_short():
 
 
 def test_same_schedule_as_the_other_channels():
-    assert CONFIG["short"]["a_day"] == 10 and len(CONFIG["long"]["days"]) == 3
+    assert CONFIG["short"]["a_day"] == 10 and CONFIG["long"]["dates"] == [1, 15]
 
 
 def test_the_narrator_is_the_one_jimmy_chose():
