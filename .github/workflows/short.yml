@@ -16,7 +16,7 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"
-  PIECES: "4"
+  PIECES: "6"
   NAME: ${{ inputs.day == 'sample' && 'sample_1' || format('{0}_{1}', inputs.day, inputs.place) }}
   WHAT: ${{ inputs.day == 'sample' && 'sample 1' || format('{0} {1}', inputs.day, inputs.place) }}
 
@@ -49,9 +49,9 @@ jobs:
   draw:
     needs: voices
     runs-on: ubuntu-latest
-    timeout-minutes: 125
+    timeout-minutes: 210
     strategy:
-      matrix: {piece: [1, 2, 3, 4]}
+      matrix: {piece: [1, 2, 3, 4, 5, 6]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -64,7 +64,7 @@ jobs:
       - name: Draw this machine's piece
         run: |
           for i in 1 2; do         # a piece that crashes is drawn once more
-            time timeout 60m python -m engine.story $NAME --piece ${{ matrix.piece }} --of $PIECES && exit 0
+            time timeout 100m python -m engine.story $NAME --piece ${{ matrix.piece }} --of $PIECES && exit 0
           done
           exit 1
       - uses: actions/upload-artifact@v4
