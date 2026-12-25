@@ -59,6 +59,10 @@ def problems(lines: list[str], goal: int) -> list[str]:
         bad.append(f"it is too long: {count(lines)} words, it needs {goal}")
     if long := [x for x in lines if len(x.split()) > 34]:
         bad.append(f"these lines are too long to say in one breath: {long[:3]}")
+    if re.search(r"\bstep (one|two|three|four|five|six|seven|eight|\d)", " ".join(lines).lower()):
+        bad.append("it talks about the steps of the plan")
+    if len(lines) > 12 and sum("because" in x.lower() for x in lines) > len(lines) * 0.25:
+        bad.append('almost every sentence says "because": show what happens instead')
     if len(set(lines)) < len(lines):
         bad.append("a line is said twice")
     text = " ".join(lines).lower()

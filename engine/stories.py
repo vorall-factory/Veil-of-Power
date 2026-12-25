@@ -1,6 +1,7 @@
 """The list of stories (stories.txt): one story = one Short. After the last one the bot makes up its own, in the same way."""
 import glob
 import random
+import re
 
 from .show import path
 
@@ -23,6 +24,7 @@ COUNT = len(STORIES)
 
 def _shot(text: str) -> dict:
     """"people fox:hug,owl:hug smile thing=cup feel=warm word=and" -> one picture."""
+    text = re.sub(r"[,;](?=[a-z]+=)", " ", text)                    # "yony:read,thing=duck" means "yony:read thing=duck"
     view, *rest = text.split()
     s: dict = {"view": view}
     for q in rest:
