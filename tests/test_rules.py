@@ -6,7 +6,7 @@ from engine.show import CONFIG, path
 
 
 def test_jimmy_said_start():
-    assert CONFIG["posting"]["active"] is True and len(CONFIG["post_times"]["short"]) == 10
+    assert CONFIG["posting"]["active"] is True and len(CONFIG["post_times"]["short"]) == 3
 
 
 def test_no_banned_voice():
@@ -21,7 +21,7 @@ def test_stories_start_the_right_way_and_titles_are_short():
 
 
 def test_same_schedule_as_the_other_channels():
-    assert CONFIG["short"]["a_day"] == 10 and CONFIG["long"]["dates"] == [1, 15]
+    assert CONFIG["short"]["a_day"] == 3 and CONFIG["long"]["dates"] == [1, 15]
 
 
 def test_the_narrator_is_the_one_jimmy_chose():
