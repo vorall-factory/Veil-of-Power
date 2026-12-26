@@ -19,10 +19,10 @@ jobs:
       DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: vorall-factory/content-factory/tools/actions/checkout@tools-v1
+      - uses: vorall-factory/content-factory/tools/actions/setup-python@tools-v1
         with: {python-version: "3.12", cache: pip}
-      - uses: actions/setup-node@v5
+      - uses: vorall-factory/content-factory/tools/actions/setup-node@tools-v1
         with: {node-version: 22, cache: npm}
       - name: Install
         run: |          # tried again when a download server is busy, so one hiccup doesn't stop a video
